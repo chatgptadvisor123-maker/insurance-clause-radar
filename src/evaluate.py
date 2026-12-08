@@ -11,14 +11,27 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(R, 'app/data.json'), encoding='utf-8'))
 BY = {c['cid']: c for c in D['clauses']}
 TYPES = {'EXCL', 'WAIT', 'LIMIT', 'DEF', 'DUTY', 'COST', 'PROC'}
-norm = lambda s: re.sub(r'\s+', '', str(s or ''))
+import unicodedata
+# PDF가 일부 한자를 호환용 코드(U+F900~FAFF, 예: 連=U+F99A)로 담고 있어 표준 한자로 맞춘 뒤 대조한다 (앱과 같은 규칙)
+norm = lambda s: re.sub(r'\s+', '', re.sub(r'[\uF900-\uFAFF]', lambda m: unicodedata.normalize('NFKC', m.group()), str(s or '')))
 ALL = [norm(c['text']) for c in D['clauses']]
+
+
+def stated_cid(it):
+    """SKILL이 적은 위치('제4조②', '별표1')를 조항ID로 바꾼다. 앱의 resolve()와 같은 규칙."""
+    raw = str(it.get('loc_raw') or '')
+    m = re.search(r'제\s*(\d+)\s*조(?:\s*의\s*(\d+))?|별표\s*(\d+)', raw)
+    co = str(it.get('location', '')).split('-')[0]
+    if not m or co not in ('SS', 'KB'):
+        return it.get('loc_stated')
+    return f"{co}-별표{m.group(3)}" if m.group(3) else f"{co}-{m.group(1)}" + (f"의{m.group(2)}" if m.group(2) else '')
 
 
 def check(it):
     q = norm(it.get('quote'))
     c = BY.get(it.get('location'))
-    loc = bool(c) and len(q) > 3 and q in norm(c['text'])
+    # SKILL이 적은 조 번호(loc_stated)와 인용이 실제로 있는 조항이 같아야 위치 정확으로 본다 (앱과 같은 규칙)
+    loc = bool(c) and len(q) > 3 and q in norm(c['text']) and (not stated_cid(it) or stated_cid(it) == it.get('location'))
     anyw = loc or (len(q) > 3 and any(q in t for t in ALL))
     return {**it, 'verbatim': anyw, 'locOk': loc, 'typeOk': it.get('risk_type') in TYPES}
 
@@ -46,8 +59,10 @@ def score(items):
 
 
 if __name__ == '__main__':
+    # 인자: 실행 결과 JSON (앱이 저장한 results.json처럼 runs 배열을 담은 파일도 됨)
     for p in sys.argv[1:]:
-        run = json.load(open(p, encoding='utf-8'))
-        m = score(run['items'])
-        print(os.path.basename(p), json.dumps({k: v for k, v in m.items() if k != 'gold'}, ensure_ascii=False))
-        print('  missed:', [g['id'] for g in m['gold'] if not g['hit']])
+        j = json.load(open(p, encoding='utf-8'))
+        for run in j.get('runs', [j]):
+            m = score(run['items'])
+            print(run.get('id', os.path.basename(p)), json.dumps({k: v for k, v in m.items() if k != 'gold'}, ensure_ascii=False))
+            print('  missed:', [g['id'] for g in m['gold'] if not g['hit']])

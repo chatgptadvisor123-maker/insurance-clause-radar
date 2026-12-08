@@ -51,10 +51,13 @@ report/         결과보고서 (report.html 틀 + fill_report.py로 수치 채�
 | 실행 위치 | 두 회사 비교 | 실시간 AI 분석 | 검증(전체 실행) |
 |---|---|---|---|
 | claude.ai 아티팩트 (발표 데모) | O | O (Claude 호출) | O |
-| GitHub Pages (`app/` + `results.json`) | O | 키워드 규칙으로 대체 | 저장된 결과 보기만 |
+| `app/demo_offline.html` (로그인 없이 더블클릭, 또는 아래 링크) | O | 키워드 규칙으로 대체 | 저장된 결과 보기만 |
 
-GitHub Pages로 보려면: 저장소 Settings → Pages → Branch `main`, 폴더 `/ (root)` → 저장 후 `https://<아이디>.github.io/insurance-clause-radar/app/` 접속.
-`app/results.json`은 claude.ai 데모의 검증 탭 「결과 파일 내려받기」로 받은 v1·v2 실행 결과입니다.
+로그인 없이 보는 링크: https://raw.githack.com/chatgptadvisor123-maker/insurance-clause-radar/main/app/demo_offline.html
+(GitHub Pages를 켜면 https://chatgptadvisor123-maker.github.io/insurance-clause-radar/ 로도 열립니다.)
+
+`app/results.json`은 claude.ai 데모에서 실제로 실행한 v1(5회)·v2(3회) 결과 전체입니다. `demo_offline.html`은 `python src/build_offline.py`로 이 결과와 약관 데이터를 HTML 한 파일에 넣어 만듭니다.
+보고서의 수치는 `python src/evaluate.py app/results.json`으로 다시 계산할 수 있습니다.
 
 ## 재현 방법
 
