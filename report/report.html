@@ -1,154 +1,197 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>결과보고서 — 암보험 약관 형광펜</title>
 <style>
-@page{size:A4;margin:15mm 16mm 15mm 16mm}
+@page{size:A4;margin:16mm 17mm 15mm 17mm}
 *{box-sizing:border-box}
-body{font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;font-size:9.6pt;line-height:1.55;color:#111;margin:0}
-h1{font-size:17pt;margin:0 0 2mm;line-height:1.25}
-h2{font-size:12.5pt;margin:6mm 0 2mm;padding-bottom:1mm;border-bottom:1.5px solid #111;break-after:avoid}
-h3{font-size:10.5pt;margin:3.5mm 0 1.2mm;break-after:avoid}
-p{margin:0 0 2mm}
-ul,ol{margin:0 0 2mm;padding-left:5mm}li{margin:0 0 .6mm}
-table{border-collapse:collapse;width:100%;margin:1.5mm 0 3mm;font-size:8.6pt;break-inside:avoid}
-th,td{border:1px solid #999;padding:1.2mm 1.6mm;vertical-align:top;text-align:left}
+body{font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;font-size:10pt;line-height:1.65;color:#111;margin:0}
+h1{font-size:18pt;margin:0 0 1mm;line-height:1.3}
+.subtitle{font-size:11pt;margin:0 0 4mm}
+h2{font-size:13.5pt;margin:7mm 0 2.5mm;padding-bottom:1.2mm;border-bottom:1.6px solid #111;break-after:avoid}
+h3{font-size:11pt;margin:4.5mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.4mm}
+ul,ol{margin:0 0 2.6mm;padding-left:5.5mm}li{margin:0 0 1mm}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 3.5mm;font-size:9.2pt;break-inside:avoid}
+th,td{border:1px solid #9a9a9a;padding:1.5mm 2mm;vertical-align:top;text-align:left}
 th{background:#ececec}
 td.n,th.n{text-align:right;white-space:nowrap}
-.meta{display:grid;grid-template-columns:28mm 1fr;gap:.6mm 3mm;font-size:9pt;margin:2mm 0 3mm;padding:2.5mm 3mm;border:1px solid #111}
+.meta{display:grid;grid-template-columns:30mm 1fr;gap:1mm 3mm;font-size:9.4pt;margin:2mm 0 4mm;padding:3mm 3.5mm;border:1px solid #111}
 .meta b{font-weight:700}
-.box{border:1.5px solid #111;padding:2.5mm 3.5mm;margin:2mm 0 3mm;break-inside:avoid}
-.small{font-size:8.2pt}
-code,pre{font-family:"Noto Sans Mono CJK KR","DejaVu Sans Mono",monospace;font-size:8pt}
-pre{white-space:pre-wrap;border:1px solid #bbb;padding:2mm;margin:1mm 0 3mm;background:#f7f7f7;break-inside:avoid}
-.flow{display:flex;gap:1.5mm;align-items:stretch;margin:2mm 0 3mm;font-size:8.2pt}
-.flow div{flex:1;border:1px solid #111;padding:1.5mm;text-align:center}
+.lead{border-left:3px solid #111;padding:0.5mm 0 0.5mm 3mm;margin:0 0 3mm;font-weight:700}
+.box{border:1.5px solid #111;padding:3mm 4mm;margin:2mm 0 3.5mm;break-inside:avoid}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.step{display:grid;grid-template-columns:22mm 1fr;gap:1mm 3mm;margin:0 0 3mm;break-inside:avoid}
+.step b{font-weight:700}
+.flow{break-inside:avoid;display:flex;gap:1.5mm;align-items:stretch;margin:2mm 0 3mm;font-size:8.8pt}
+.flow div{flex:1;border:1px solid #111;padding:1.8mm;text-align:center}
+.flow div.ai{border-width:2.2px}
 .flow span{align-self:center}
+figure{margin:2mm 0 3.5mm;break-inside:avoid}
+figure img{width:82%;display:block;margin:0 auto;border:1px solid #999}
+figcaption{font-size:8.8pt;margin-top:1.2mm}
+.small{font-size:8.8pt}
+code{font-family:"Noto Sans Mono CJK KR","DejaVu Sans Mono",monospace;font-size:8.6pt}
+pre{font-family:"Noto Sans Mono CJK KR","DejaVu Sans Mono",monospace;font-size:8.4pt;white-space:pre-wrap;border:1px solid #bbb;padding:2mm;margin:1mm 0 3mm;break-inside:avoid}
 .pb{break-before:page}
-mark{background:#ffe45c}
 </style></head><body>
 
-<h1>암보험 약관 형광펜<br><span style="font-size:11.5pt;font-weight:400">직접 만든 SKILL로 두 보험사 약관의 '불리한 문장'을 찾고, 검증하고, 고친 기록</span></h1>
+<h1>암보험 약관 형광펜</h1>
+<p class="subtitle">가입 전에, 보험금을 줄이거나 막는 약관 문장을 원문 그대로 찾아 보여주는 도구</p>
 <div class="meta">
 <b>이름 · 학번</b><span>김용민 · 20200163</span>
 <b>과목</b><span>ENG3510 인공지능을 위한 데이터분석 (2026-2) 기말 프로젝트, 1인 프로젝트</span>
-<b>라이브 데모</b><span>https://claude.ai/artifact/BK5SMgGbSbC1xtcTtxfpmy (claude.ai 로그인 상태에서 실행)</span>
-<b>GitHub</b><span>{{GITHUB}}</span>
-<b>대상 데이터</b><span>삼성생명 「인터넷 비갱신 암보험(2601)」·교보생명 「교보통합암보험(무배당)」 주계약 약관과 각 사 상품요약서</span>
+<b>라이브 데모</b><span>https://claude.ai/artifact/BK5SMgGbSbC1xtcTtxfpmy (claude.ai 로그인 필요, Claude가 실시간 분석)</span>
+<b>로그인 없는 데모</b><span>GitHub 저장소의 app/demo_offline.html (실행 결과가 담긴 보기용 파일)</span>
+<b>GitHub</b><span>https://github.com/chatgptadvisor123-maker/insurance-clause-radar</span>
 </div>
 
-<div class="box">
-<b>한 장 요약</b>
-<ul>
-<li><b>문제</b> — 암보험 분쟁은 가입자가 읽지 않은 한두 문장(암의 정의, 90일 면책, 1년 감액, 알릴 의무)에서 시작된다. 교보생명 통합약관 PDF 하나가 2,985쪽이다.</li>
-<li><b>만든 것</b> — 약관을 조 단위로 쪼개 Claude에게 보내고, 위험 문장을 <b>원문 그대로</b> 하이라이트해 두 회사를 나란히 비교하는 웹 앱. 비슷한 쟁점의 실제 분쟁 결과 11건을 함께 보여준다. 실시간 분석 화면은 AI의 인용이 원문에 글자 그대로 있는지 그 자리에서 대조한다.</li>
-<li><b>AI의 역할</b> — 지난 SKILL 과제에서 직접 만든 <code>insurance-clause-risk</code> SKILL 본문을 그대로 지시문으로 썼다(v1).</li>
-<li><b>검증</b> — 보험사가 직접 쓴 상품요약서의 '지급 제한' 안내 18개를 정답지로 두고, 두 회사 약관 전체(105개 단위)를 v1로 5회 실행했다. 정답 적중 <b>5회 모두 18/18</b>, 인용 원문 일치 <b>98.8%</b>.</li>
-<li><b>개선</b> — 그러나 실행마다 평균 <b>216개</b> 문장(전체 조항의 76%)에 경고가 붙고, '위험 높음'이 <b>41~45%</b>, 유형 일치도가 <b>0.64</b>에 그쳤다. 원인을 추적해 SKILL을 v2로 고쳤고, 3회 재실행 결과 {{V2_HEADLINE}}.</li>
-</ul>
-</div>
+<h2>한눈에 보기</h2>
+<table>
+<tr><th style="width:17%">항목</th><th>요약</th></tr>
+<tr><td><b>문제</b></td><td>암보험 보험금 분쟁은 가입자가 읽지 않은 한두 문장에서 시작됩니다. 그런데 약관은 수십~수천 쪽이고, 같은 암보험이어도 회사마다 규칙이 다릅니다.</td></tr>
+<tr><td><b>만든 것</b></td><td>궁금한 보장(예: "갑상선암")을 검색하면 두 보험사의 약관에서 ① 회사가 약속한 기본 보장과 ② 그 보장을 줄이거나 막는 문장을 원문 그대로 나란히 보여주고, ③ 같은 쟁점의 실제 분쟁 결과를 붙여 주는 웹 앱입니다.</td></tr>
+<tr><td><b>AI의 역할</b></td><td>Claude가 약관을 읽고 위험한 문장을 고릅니다. 이때 지시문은 지난 SKILL 과제에서 제가 만든 <code>insurance-clause-risk</code> SKILL을 그대로 썼습니다. AI가 고른 문장은 프로그램이 원문과 한 글자씩 다시 대조합니다.</td></tr>
+<tr><td><b>검증</b></td><td>보험사가 직접 쓴 상품요약서의 "보험금 지급 제한" 안내 18개를 정답으로 삼았습니다. 원래 SKILL(v1)로 두 회사 약관 전체를 5번 분석한 결과, 정답은 매번 <b>18개 모두</b> 찾았습니다. 하지만 경고를 너무 많이 붙이고(실행당 평균 216문장), "위험 높음"이 43%나 되며, 같은 문장도 실행마다 판단이 달랐습니다.</td></tr>
+<tr><td><b>개선</b></td><td>원인을 찾아 SKILL을 고친 v2로 3번 다시 분석했습니다. "위험 높음"은 43% → 22%, 판단 일치도는 0.64 → 0.75로 좋아졌습니다. 반대로 가장 중요한 "암에서 제외되는 질병"의 위험도가 낮아지는 부작용도 확인했고, 다음 단계로 정리했습니다.</td></tr>
+</table>
 
-<h2>1. 문제 — 누가, 무엇이 불편하고, 왜 중요한가</h2>
-<p><b>누가</b>: 암보험에 가입하려는 개인. 설계사 설명과 상품요약서 몇 쪽만 보고 서명한다.</p>
-<p><b>무엇이 불편한가</b>: 보험금을 깎거나 막는 조건은 약관 곳곳에 흩어져 있다. 이번에 분석한 삼성생명 주계약 약관만 PDF 45쪽(36~80쪽), 교보생명 공시용 통합약관은 특약까지 합쳐 2,985쪽이다. 같은 '암보험'이어도 회사마다 다르다. 예를 들어 1년 이내 감액이 삼성 상품은 네 가지 암(초기 이외 유방암·중증 갑상선암·자궁암·전립선암)에만 걸리지만, 교보 상품은 암 진단보험금 전체에 걸린다(각 사 상품요약서와 약관 제3·4조/제7·8조).</p>
-<p><b>왜 중요한가</b>: 한국소비자원이 2018~2020년 접수한 암보험 피해구제 신청 451건 중 88.2%(398건)가 보험금 지급 거절·과소 지급이었고, 그중 진단비 관련이 64.3%(256건)였다. 갑상선암 피해 88건 중 86.4%(76건)는 '갑상선 전이암'을 소액암으로 볼지에 관한 다툼이었는데, 이는 약관의 원발부위 분류 조항 한 문장에서 비롯된다. 2025년 보험 관련 피해구제 930건으로 넓혀 봐도 85.8%가 지급 거절이었고, 거절 사유 중 '약관 적용 이견'이 20.7%였다. 문장을 미리 보기만 해도 피할 수 있는 다툼이 적지 않다.</p>
+<h3>이 보고서에서 쓰는 말</h3>
+<table>
+<tr><th style="width:23%">용어</th><th>뜻</th></tr>
+<tr><td>주계약 약관</td><td>보험 상품의 기본 계약 약관입니다. 이번 프로젝트는 특약을 빼고 두 회사의 주계약 약관 105개 조항만 다뤘습니다.</td></tr>
+<tr><td>SKILL, v1·v2</td><td>Claude에게 주는 작업 지시서입니다. v1은 지난 과제에서 만든 원본, v2는 이번 검증 결과를 보고 고친 판입니다.</td></tr>
+<tr><td>위험 유형·위험도</td><td>SKILL이 문장마다 붙이는 표시입니다. 유형은 7가지(보장 제외, 보장개시·감액 기간, 한도·횟수, 좁은 정의, 알릴 의무, 자기부담·환급, 절차), 위험도는 3단계(높음·중간·낮음)입니다.</td></tr>
+<tr><td>정답지</td><td>"이건 꼭 찾아야 한다"는 기준 목록입니다. 보험사 상품요약서에서 18개를 뽑았습니다.</td></tr>
+<tr><td>인용 원문 일치</td><td>AI가 "약관에 이렇게 적혀 있다"고 가져온 문장이 실제 약관에 글자 그대로 있는지 여부입니다.</td></tr>
+<tr><td>일치도</td><td>같은 약관을 여러 번 분석했을 때 결과가 얼마나 같은지를 0~1로 나타낸 값입니다. 1이면 매번 똑같습니다.</td></tr>
+</table>
 
-<h2>2. 해결 방법 — 시스템 구성</h2>
-<div class="flow"><div>보험사 공시 PDF<br>(약관·상품요약서)</div><span>→</span><div>조 단위 분할<br><code>parse_terms.py</code><br>105개 단위</div><span>→</span><div>21개 묶음으로<br>Claude 호출<br>(SKILL 지시문)</div><span>→</span><div>JSONL 결과<br>인용 원문 대조<br>정답 채점</div><span>→</span><div>웹 앱 3화면<br>비교·실시간·검증</div></div>
-<h3>데이터</h3>
-<table><tr><th>구분</th><th>내용</th><th class="n">규모</th></tr>
-<tr><td>약관</td><td>삼성생명 주계약 약관 제1~43조와 별표1~5, 교보생명 주계약 약관 제1~46조와 별표1~2 (재해·장해분류표 제외)</td><td class="n">56 + 49 = 105개 단위, 약 7.5만 자</td></tr>
-<tr><td>정답지</td><td>각 사 상품요약서에서 보험사가 '보험금 지급 제한'·유의사항으로 안내한 항목. 항목마다 실제로 적힌 약관 조항과 판정 키워드를 미리 정함(<code>data/gold/gold.json</code>)</td><td class="n">삼성 9 + 교보 9 = 18개</td></tr>
-<tr><td>분쟁 사례</td><td>금감원 권고·분조위 결정·대법원 판결 (요양병원 직접치료, 진단확정 시점, 고지의무, 경계성종양, 갑상선 전이암, 점막내암, 신경내분비종양). 각 건에 쟁점 유형·결과·출처 URL</td><td class="n">11건</td></tr></table>
-<h3>라이브 데모 (claude.ai 아티팩트, 3개 화면)</h3>
+<h2>1. 문제 — 누가, 무엇 때문에 불편한가</h2>
+<p class="lead">암보험 가입자는 보험금을 깎거나 막는 문장을 가입 전에 보기 어렵고, 실제 분쟁은 그 문장에서 생깁니다.</p>
+<p><b>누가 불편한가.</b> 암보험에 가입하려는 개인입니다. 대부분 설계사의 설명과 상품요약서 몇 쪽만 보고 서명합니다.</p>
+<p><b>무엇이 불편한가.</b> 보험금을 줄이거나 막는 조건이 약관 곳곳에 흩어져 있습니다. 이번에 분석한 삼성생명 상품은 특약을 뺀 주계약 약관만 45쪽이고, 교보생명 상품은 특약까지 합친 공시용 약관 PDF가 2,985쪽입니다. 같은 "암보험"이어도 규칙이 다릅니다. 예를 들어 가입 1년 안에 암 진단을 받으면 보험금을 50%만 주는 조건이 삼성 상품에서는 네 가지 암(초기 이외 유방암·중증 갑상선암·자궁암·전립선암)에만 적용되지만, 교보 상품에서는 모든 암에 적용됩니다.</p>
+<p><b>왜 중요한가.</b> 한국소비자원이 2018~2020년에 받은 암보험 피해구제 신청 451건 중 88.2%(398건)가 보험금 지급 거절·과소 지급 다툼이었고, 그중 진단비 관련이 64.3%였습니다. 갑상선암 피해 88건 중 86.4%(76건)는 림프절로 퍼진 갑상선암을 소액암으로 볼지에 관한 다툼이었는데, 이는 "처음 생긴 부위를 기준으로 분류한다"는 약관 한 문장에서 비롯됩니다. 2025년 보험 피해구제 930건 전체로 봐도 85.8%가 지급 거절이었고, 거절 사유 중 "약관 적용 이견"이 20.7%였습니다. 가입 전에 그 문장을 보기만 해도 줄일 수 있는 다툼이 적지 않다는 뜻입니다.</p>
+
+<div style="break-inside:avoid"><h2>2. 만든 것 — 사용자는 무엇을 보게 되나</h2>
+<p class="lead">질병이나 상황을 검색하면 "회사가 약속한 것"과 "그 약속을 줄이는 문장"을 두 회사 나란히 보여줍니다.</p>
+<figure><img src="fig_compare.jpg" alt="두 회사 비교 화면"><figcaption>그림 1. "갑상선암"을 검색한 두 회사 비교 화면(실제 v2 분석 결과). 위쪽 굵은 테두리가 기대(회사가 약속한 기본 보장), 아래 카드가 위험(그 약속을 줄이거나 막는 문장)입니다. 노란색은 약관 원문을 그대로 옮긴 부분입니다.</figcaption></figure></div>
+<p>앱은 화면 세 개로 되어 있습니다.</p>
 <ol>
-<li><b>두 회사 비교</b>: "갑상선암", "1년", "알릴 의무" 같은 단어를 넣으면 회사마다 먼저 <b>기대</b>(지급사유 조항에 적힌 기본 보장, AI를 거치지 않은 원문)를 보여주고, 그 아래 <b>위험</b>(그 보장을 줄이거나 막는 문장)을 위험도 순으로 나란히 보여준다. 검색어가 지급 조건에 직접 나오지 않으면 그 사실도 알려준다(예: 교보 상품의 지급사유에는 "갑상선암"이 따로 없다). 문장마다 유형·위험도·쉬운 설명·가입 전 확인 질문이 붙고, 조항 원문을 펼치면 해당 구간이 형광펜으로 칠해져 있다. 아래에는 같은 쟁점의 실제 분쟁과 결과(소비자 유리/보험사 유리/일부 인정)가 출처와 함께 붙는다.</li>
-<li><b>실시간 분석</b>: 약관 문장을 붙여넣고 버튼을 누르면 Claude가 SKILL 지시문으로 분석한다. 답이 오면 화면이 인용문을 입력 원문과 글자 단위로 대조해 "인용 일치 n/m"을 띄우고, 원문에 없는 인용은 빨간 경고로 표시한다. v1/v2 지시문을 골라 같은 문장에 대한 차이를 바로 볼 수 있다.</li>
-<li><b>검증</b>: 105개 단위 전체를 실행하고(1회 약 12분), 정답 적중·인용 일치·위험도 분포·중복 등을 표로 보여준다. 실행 결과는 아티팩트 저장소에 남아 비교 화면에도 쓰인다.</li>
+<li><b>두 회사 비교</b>: 검색어를 넣으면 회사별로 ① <b>기대</b>(지급사유 조항 원문, AI를 거치지 않음), ② <b>위험</b>(AI가 고른 불리한 문장과 유형·위험도·쉬운 설명·가입 전 확인 질문), ③ <b>실제 분쟁</b>(금융감독원·금융분쟁조정위원회·법원 사례 11건 중 관련 사례와 결과)이 차례로 나옵니다. 그림 1에서는 삼성의 지급 조건에 "중증 갑상선암"이 직접 적혀 있고, 교보의 지급 조건에는 따로 없다는 차이가 바로 보입니다.</li>
+<li><b>실시간 분석</b>: 약관 문장을 붙여넣으면 Claude가 그 자리에서 분석합니다. 결과가 나오면 화면이 AI의 인용문을 입력 원문과 한 글자씩 대조해 "인용 일치 n/m"을 표시하고, 원문에 없는 인용은 빨간색으로 경고합니다.</li>
+<li><b>검증</b>: 두 회사 약관 전체를 분석하고(1회 약 11분), 정답지 대비 결과를 표로 보여줍니다. 4장과 5장의 숫자는 모두 이 화면에서 실제로 실행한 결과입니다.</li>
 </ol>
-<p class="small">발표 데모 순서(3분): ① 비교 화면에서 "1년" 검색 → 두 회사의 감액 범위 차이 ② "갑상선암" 검색 → 원발부위 조항과 대법원 2023다250746 ③ 실시간 화면에서 교보 제7조를 v1·v2로 각각 분석 → 인용 대조 점수와 유형 차이 ④ 검증 화면의 v1·v2 표.</p>
 
-<h2>3. AI 활용 — 무엇을 만들었고, 어떤 판단을 내렸나</h2>
-<h3>제품 안의 AI</h3>
+<div style="break-inside:avoid"><h2>3. 작동 방식과 AI의 역할</h2>
+<p class="lead">AI는 약관을 읽고 위험한 문장을 고르는 한 가지 일만 하고, 그 결과는 프로그램이 다시 확인합니다.</p>
+<div class="flow"><div>① 보험사 공시 PDF<br>(약관·상품요약서)</div><span>→</span><div>② 조 단위로 나누기<br>105개 조항</div><span>→</span><div class="ai">③ <b>Claude가 분석</b><br>21개 묶음으로 나눠 보냄<br>지시문 = 내 SKILL</div><span>→</span><div>④ 프로그램이 확인<br>원문 대조 · 정답 채점</div><span>→</span><div>⑤ 웹 앱 화면</div></div></div>
 <ul>
-<li><b>지시문 = 내 SKILL</b>: 지난 SKILL 과제에서 만든 <code>insurance-clause-risk</code>의 본문(역할, 절대 규칙 5개, 위험 유형 7개, 위험도 3단계, 출력 형식, 자체 점검)을 한 글자도 고치지 않고 v1 지시문으로 썼다. 앱은 그 뒤에 입력 형식 안내 두 문장과 약관 묶음만 붙인다.</li>
-<li><b>호출 방식</b>: claude.ai 아티팩트의 <code>sample</code> 기능으로 페이지가 사용자의 Claude 계정을 통해 직접 Claude를 부른다(API 키 불필요). 한 묶음은 약 4,500자, 동시에 3개씩 보낸다. 출력 중 JSONL 부분만 읽어 쓴다.</li>
-<li><b>AI를 믿지 않는 장치</b>: AI가 낸 인용문은 앱이 원문과 직접 대조하고, 정답 채점도 코드가 한다. SKILL은 위치를 "제4조②"처럼 적으므로, 앱은 인용문이 실제로 들어 있는 조항을 찾아 연결하고 AI가 적은 조 번호와 맞는지도 따로 센다.</li>
+<li><b>② 조 단위로 나누기</b>: 파이썬으로 PDF에서 글자를 뽑아 "제N조" 단위로 나눴습니다. 삼성 56개, 교보 49개, 모두 105개 단위입니다.</li>
+<li><b>③ Claude가 분석</b>: 약 4,500자씩 21개 묶음으로 나눠 Claude에게 보냅니다. 지시문은 제가 만든 SKILL 본문을 한 글자도 바꾸지 않고 썼습니다. 이 SKILL은 "원문은 글자 그대로 인용할 것", "7가지 유형 중 하나만 붙일 것", "쉬운 설명과 가입 전 확인 질문을 붙일 것" 같은 규칙을 담고 있습니다. 호출은 claude.ai의 아티팩트 기능을 통해 사용자의 Claude 계정으로 이루어집니다.</li>
+<li><b>④ 프로그램이 확인</b>: AI의 결과를 그대로 믿지 않습니다. 인용문이 약관 원문에 실제로 있는지 프로그램이 대조하고, 정답 채점도 프로그램이 합니다.</li>
 </ul>
-<h3>만드는 과정의 AI와 나의 판단</h3>
-<table><tr><th style="width:40%">AI(Claude)와 함께 한 일</th><th>내가 내린 판단</th></tr>
-<tr><td>평가 가이드라인 분석, 상품군 비교(실손 vs 암보험)</td><td>실손은 표준약관이라 회사 간 문장이 거의 같으므로 비교 거리가 있는 <b>암보험 2개사</b>로 결정, 생보 두 곳(삼성생명·교보생명)의 공시 PDF를 직접 내려받음</td></tr>
-<tr><td>PDF 파서, 앱, 채점 코드 작성. 분쟁 사례 검색·정리</td><td>원문 PDF를 넣지 않고 추출 텍스트와 출처 URL만 저장소에 두기로 함</td></tr>
-<tr><td>처음에는 SKILL 규칙을 JSON 출력용으로 다듬은 지시문을 썼음</td><td><b>SKILL을 그대로 쓰라고 지시</b> — 과제에서 만든 것을 실제 데이터로 검증해야 의미가 있다고 판단</td></tr>
-<tr><td>v1 결과 분석, v2 수정안 작성</td><td>v1을 <b>5회 반복 실행</b>해 일관성까지 측정하게 했고, v2도 3회 반복 실행</td></tr></table>
+<h3>AI와 함께 만들면서 제가 내린 판단</h3>
+<table>
+<tr><th style="width:26%">판단</th><th>이유</th></tr>
+<tr><td>실손보험 대신 <b>암보험 2개사</b></td><td>실손보험은 표준약관이라 회사끼리 문장이 거의 같아 비교할 거리가 적습니다. 차이가 있는 암보험을 고르고, 두 회사의 공시 PDF를 직접 내려받았습니다.</td></tr>
+<tr><td>SKILL을 <b>고치지 않고 그대로</b> 사용</td><td>처음에는 AI가 출력 형식에 맞게 다듬은 지시문을 썼습니다. 과제에서 만든 SKILL을 실제 데이터로 검증해야 의미가 있다고 보고, 원문 그대로 쓰도록 바꿨습니다.</td></tr>
+<tr><td>한 번이 아니라 <b>여러 번 실행</b></td><td>AI는 같은 입력에도 답이 달라질 수 있습니다. 몇 개를 찾았는지보다 매번 같은 판단을 하는지 보려고 v1은 5번, v2는 3번 실행했습니다.</td></tr>
+<tr><td>정답지는 <b>보험사 자료</b>에서</td><td>AI가 만든 정답으로 AI를 채점하면 의미가 없습니다. 보험사가 직접 쓴 상품요약서를 기준으로 삼았습니다.</td></tr>
+</table>
 
-<h2>4. 검증 — 기준과 사례로 기대값과 실제값을 비교</h2>
-<h3>4.1 실행 전에 정한 평가 기준</h3>
-<table><tr><th>기준</th><th>측정 방법</th><th>기대 수준</th></tr>
-<tr><td>① 정답 적중 (재현율)</td><td>정답 18개마다, 해당 조항을 가리키는 원문 일치 인용 중 키워드가 들어간 것이 있으면 적중</td><td>18/18</td></tr>
-<tr><td>② 인용 원문 일치</td><td>공백만 무시하고, 인용문이 약관 원문에 그대로 들어 있는가</td><td>100%에 가깝게</td></tr>
-<tr><td>③ 조항 위치 정확</td><td>인용이 AI가 적은 조 번호의 원문 안에 있는가</td><td>95% 이상</td></tr>
-<tr><td>④ 반복 일관성</td><td>같은 입력을 여러 번 실행했을 때 (a) 경고한 조항 집합, (b) 조항·유형 조합의 Jaccard 일치도, (c) 같은 인용의 위험도 일치율</td><td>(b) 0.8 이상</td></tr>
-<tr><td>⑤ 과잉 표시</td><td>실행당 표시 문장 수, 경고가 붙은 조항 비율, 같은 인용 중복</td><td>소비자가 읽을 만한 양</td></tr>
-<tr><td>⑥ 위험도 근거</td><td>'위험 높음' 비율, 정답 항목의 위험도가 상품요약서 내용(0원·해지=높음, 감액·한도=중간)과 맞는가</td><td>정답 위험도 일치</td></tr></table>
+<h2>4. 검증 — 제대로 찾는지 어떻게 확인했나</h2>
+<p class="lead">분석을 돌리기 전에 기준을 먼저 정하고, 보험사 자료로 만든 정답지와 비교했습니다.</p>
+<h3>4.1 정답지 만들기</h3>
+<p>두 회사의 상품요약서에는 보험사가 직접 "보험금 지급 제한 사항"이나 유의사항으로 정리한 부분이 있습니다. 여기서 회사마다 9개씩, 모두 18개를 뽑았습니다. 예를 들면 "초기유방암 등 5가지는 암에서 제외", "1년 안에 진단되면 50%만 지급", "계약 후 90일이 지나야 보장 시작", "계약 전 알릴 의무를 어기면 계약 해지" 같은 항목입니다. 항목마다 실제로 그 내용이 적힌 약관 조항과, 맞게 짚었는지 판정할 핵심 단어를 미리 정해 두었습니다.</p>
+<h3>4.2 확인할 기준 (실행 전에 정함)</h3>
+<table>
+<tr><th style="width:20%">기준</th><th style="width:46%">무엇을 보나</th><th>왜 보나</th></tr>
+<tr><td>① 정답 적중</td><td>정답 18개마다, AI가 해당 조항에서 핵심 단어가 든 문장을 골랐는가</td><td>꼭 알려야 할 위험을 놓치지 않는지</td></tr>
+<tr><td>② 인용 원문 일치</td><td>AI가 인용한 문장이 약관에 글자 그대로 있는가 (띄어쓰기만 무시)</td><td>지어낸 문장을 원문처럼 보여주면 안 되므로</td></tr>
+<tr><td>③ 반복 일관성</td><td>같은 약관을 여러 번 돌렸을 때 같은 조항에 같은 유형·위험도를 붙이는가</td><td>할 때마다 판단이 바뀌면 믿을 수 없으므로</td></tr>
+<tr><td>④ 과잉 표시</td><td>실행마다 몇 문장에 경고를 붙이는가, 같은 문장을 두 번 넣는가</td><td>너무 많으면 소비자가 결국 읽지 않으므로</td></tr>
+<tr><td>⑤ 위험도 근거</td><td>"위험 높음"이 원문에 적힌 결과(0원·해지 등)와 맞는가</td><td>"높음"이 남발되면 진짜 위험이 묻히므로</td></tr>
+</table>
 
-<h3>4.2 v1 결과 (SKILL 원문, 5회 실행, 총 105회 Claude 호출, 실패 0)</h3>
-<table><tr><th>지표</th><th class="n">1회</th><th class="n">2회</th><th class="n">3회</th><th class="n">4회</th><th class="n">5회</th><th>판정</th></tr>
-<tr><td>① 정답 적중</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td class="n">18/18</td><td>기대 충족</td></tr>
-<tr><td>표시 문장 수</td><td class="n">214</td><td class="n">214</td><td class="n">215</td><td class="n">214</td><td class="n">222</td><td rowspan="2">과잉</td></tr>
-<tr><td>경고 붙은 조항 (/105)</td><td class="n">80</td><td class="n">81</td><td class="n">80</td><td class="n">78</td><td class="n">79</td></tr>
-<tr><td>② 인용 원문 일치</td><td class="n">211</td><td class="n">212</td><td class="n">213</td><td class="n">211</td><td class="n">219</td><td>98.8%</td></tr>
-<tr><td>'위험 높음' 비율</td><td class="n">42.5%</td><td class="n">44.9%</td><td class="n">40.9%</td><td class="n">43.0%</td><td class="n">41.9%</td><td>높음</td></tr>
-<tr><td>같은 인용 중복</td><td class="n">16</td><td class="n">17</td><td class="n">21</td><td class="n">16</td><td class="n">23</td><td>규칙 위반</td></tr></table>
-<p>④ 반복 일관성(5회 중 두 실행씩 10쌍 평균): 경고한 <b>조항 집합</b>의 일치도는 <b>0.91</b>로 안정적이었지만, <b>조항·유형 조합</b>은 <b>0.64</b>, 양쪽에서 찾은 같은 인용의 위험도 일치율은 <b>87.7%</b>였다. 정답 18개 중 7개는 실행마다 유형이 바뀌었다.</p>
+<h3>4.3 원래 SKILL(v1)의 결과 — 5번 실행</h3>
+<table>
+<tr><th style="width:34%">기준</th><th class="n" style="width:20%">결과</th><th>해석</th></tr>
+<tr><td>① 정답 적중</td><td class="n">18/18 (5번 모두)</td><td><b>좋음.</b> 꼭 찾아야 할 위험은 한 번도 놓치지 않았습니다.</td></tr>
+<tr><td>② 인용 원문 일치</td><td class="n">99.7%</td><td><b>좋음.</b> 1,079건 중 1,076건이 원문과 같았습니다. (4.4 참고)</td></tr>
+<tr><td>③ 같은 조항에 붙인 유형의 일치도</td><td class="n">0.64</td><td><b>나쁨.</b> 어느 조항을 경고하는지는 매번 비슷했지만(0.92), 그 조항에 붙이는 유형은 실행마다 자주 바뀌었습니다.</td></tr>
+<tr><td>③ 같은 문장에 붙인 위험도 일치율</td><td class="n">87.9%</td><td>보통. 같은 문장인데 10번 중 1번 이상은 위험도가 달랐습니다.</td></tr>
+<tr><td>④ 실행당 표시한 문장</td><td class="n">평균 216개</td><td><b>나쁨.</b> 105개 조항 중 약 76%에 경고가 붙었고, "배당이 없다" 같은 안내까지 들어갔습니다.</td></tr>
+<tr><td>④ 같은 문장 중복</td><td class="n">실행당 16~23건</td><td><b>나쁨.</b> SKILL의 "같은 조항을 두 번 넣지 않는다" 규칙을 어겼습니다.</td></tr>
+<tr><td>⑤ "위험 높음" 비율</td><td class="n">42.6%</td><td><b>나쁨.</b> 설명에 "애매해서 한 단계 높게 봤다"는 말이 실행마다 20번 안팎 나왔습니다.</td></tr>
+</table>
+<div class="box">
+<p><b>사례 — 같은 문장인데 실행마다 유형이 바뀐 경우</b></p>
+<p>교보 약관 제7조의 "다만, 최초 1회의 진단확정에 한하며, 보험계약일부터 1년 미만인 경우에는 50% 감액 지급합니다."는 한 문장 안에 위험이 두 개(횟수 제한, 1년 감액) 들어 있습니다. SKILL 규칙대로라면 "1년 미만 50%"는 <b>보장개시·감액 기간(WAIT)</b>입니다. 그런데 실제로는 5번 중 2번만 WAIT였고, 3번은 <b>한도·횟수(LIMIT)</b>였습니다. 유형을 하나만 고르게 한 규칙 때문에 어느 쪽을 고를지 매번 흔들린 것입니다.</p>
+</div>
+<h3>4.4 "틀린 인용" 13건을 하나씩 확인한 결과</h3>
+<p>처음 채점에서는 원문과 다른 인용이 13건 나왔습니다. 하나씩 확인해 보니 <b>10건은 AI의 잘못이 아니었습니다.</b> 두 회사 PDF 모두 한자 "連"(연대할 때의 연)을 겉모양은 같지만 컴퓨터 코드가 다른 "호환용 한자"(U+F99A)로 담고 있었습니다. AI는 이것을 표준 한자(U+9023)로 정확히 옮겼는데, 제 채점 프로그램이 다른 글자로 판정한 것입니다. 채점 프로그램을 고치자 진짜 오류는 3건만 남았습니다. 영문 "Stage1"을 "stage1"로 바꾼 것 1건, 떨어진 두 구절을 이어 붙여 원문에 없는 문장을 만든 것 2건입니다. 4.3의 99.7%는 이렇게 고친 뒤의 값입니다.</p>
 
-<h3>4.3 사례별 기대값과 실제값 (정답 18개 중 발췌)</h3>
-<table class="small"><tr><th>정답 항목 (상품요약서)</th><th>기대</th><th>v1 실제 (5회)</th><th>v2 실제 (3회)</th></tr>
-{{GOLD_ROWS}}</table>
-<p class="small">기대 유형은 SKILL 자체의 판단 단서(예: "1년 미만 ~%"는 WAIT)를 따른 것이다. 해약환급금 항목(SS-G9)은 SKILL v1에 맞는 유형이 없어 v2에서 COST의 뜻을 넓혔다.</p>
+<h2>5. 개선 — 무엇을 고쳤고, 다시 확인하니 어땠나</h2>
+<p class="lead">문제를 발견한 순서대로 세 가지를 고쳤고, 고칠 때마다 같은 기준으로 다시 확인했습니다.</p>
 
-<h3>4.4 인용 불일치 13건 원인 분석</h3>
-<p>v1에서 원문과 다르다고 나온 인용 13건을 하나씩 확인했다. <b>10건은 AI의 잘못이 아니었다</b>. 두 PDF 모두 한자 '連'을 호환용 코드(U+F99A)로 담고 있어, AI가 표준 한자(U+9023)로 정확히 옮겨도 대조에서 탈락했다. 나머지 3건이 진짜 오류였다: 원문 'Stage1'을 'stage1'로 바꾼 것 1건, 떨어진 두 부분을 이어 붙여 원문에 없는 문장을 만든 것 2건(교보 제7조).</p>
+<h3>개선 1. 교보 약관에서 사라진 띄어쓰기 되살리기 (데이터)</h3>
+<div class="step"><b>발견한 문제</b><span>교보 PDF에서 글자를 뽑으면 "회사는피보험자가이계약의보험기간중…"처럼 띄어쓰기가 거의 사라졌습니다. 사람이 읽기 어렵고, AI가 인용할 때도 불안정해집니다.</span>
+<b>고친 방법</b><span>PDF 안 글자들의 위치 좌표를 보고, 글자 사이 간격이 글자 크기의 18%보다 넓으면 띄어쓰기를 넣도록 파서를 고쳤습니다.</span>
+<b>다시 확인</b><span>띄어쓰기 1개당 한글 글자 수가 26.97자에서 3.35자로 바뀌어, 띄어쓰기가 정상인 삼성 약관(3.30자)과 비슷해졌습니다. 띄어쓰기 없이 15자 넘게 이어진 덩어리는 547개에서 5개로 줄었습니다.</span></div>
 
-<h2>5. 개선 — 발견한 문제, 수정, 재검증</h2>
-<h3>개선 1. 교보 약관 띄어쓰기 소실 (데이터)</h3>
-<p><b>문제</b>: 교보 PDF에서 글자를 뽑자 "회사는다음중어느한가지로보험금지급사유가발생하거나…"처럼 띄어쓰기가 거의 사라졌다. 사람이 읽기 어렵고 AI가 인용을 옮길 때도 불안정하다. <b>수정</b>: 글자 좌표 사이 간격이 글자 크기의 18%를 넘으면 공백을 넣도록 파서를 고쳤다. <b>재검증</b>:</p>
-<table><tr><th>지표</th><th class="n">수정 전 (교보)</th><th class="n">수정 후 (교보)</th><th class="n">참고: 삼성</th></tr>
-<tr><td>공백 수</td><td class="n">876</td><td class="n">7,055</td><td class="n">8,199</td></tr>
-<tr><td>공백 1개당 한글 글자 수</td><td class="n">26.97</td><td class="n">3.35</td><td class="n">3.30</td></tr>
-<tr><td>공백 없이 15자 넘게 이어진 한글 덩어리</td><td class="n">547</td><td class="n">5</td><td class="n">1</td></tr></table>
+<h3>개선 2. 채점 프로그램의 한자 비교 고치기 (측정)</h3>
+<div class="step"><b>발견한 문제</b><span>4.4처럼, 모양은 같고 코드만 다른 한자 때문에 맞는 인용을 틀렸다고 판정했습니다.</span>
+<b>고친 방법</b><span>대조하기 전에 호환용 한자(U+F900~FAFF)를 표준 한자로 바꾸도록 채점 규칙을 고쳤습니다.</span>
+<b>다시 확인</b><span>"틀린 인용"이 13건에서 3건으로 줄었습니다. AI를 평가하는 도구 자체가 틀릴 수 있다는 점을 확인한 사례입니다.</span></div>
 
-<h3>개선 2. 호환용 한자 때문에 맞는 인용이 틀렸다고 나옴 (채점)</h3>
-<p>4.4의 원인에 따라 채점 시 U+F900~FAFF 범위 글자만 표준 한자로 바꿔 대조하도록 고쳤다. 같은 v1 결과를 다시 채점하면 인용 불일치는 13건에서 3건이 되고, 원문 일치율은 98.8%에서 {{V1_VERB_FIXED}}가 된다. 측정 도구의 오류를 AI의 오류로 오인할 뻔한 사례다.</p>
+<h3>개선 3. SKILL을 v1에서 v2로 고치기 (지시문)</h3>
+<p>4.3에서 나온 문제마다 원인을 찾고, 그 원인을 겨냥해 지시를 하나씩 고쳤습니다.</p>
+<table>
+<tr><th style="width:29%">v1에서 본 문제</th><th style="width:33%">원인</th><th>v2에서 바꾼 지시</th></tr>
+<tr><td>"위험 높음" 42.6%</td><td>① SKILL의 "애매하면 한 단계 높게" 규칙. ② 약관을 21개 묶음으로 나누다 보니 다른 묶음에 있는 정의를 "알 수 없다"며 애매하게 처리</td><td>"애매하면 높게" 규칙을 지우고, 원문에 적힌 결과로만 위험도를 정하게 함. 다른 조항을 참조한다는 이유만으로는 올리지 않게 함</td></tr>
+<tr><td>유형이 실행마다 바뀜 (일치도 0.64)</td><td>한 문장에 위험이 둘인데 유형은 하나만 고르게 함</td><td>위험이 둘이면 문장을 나눠 따로 인용. "기간이면 WAIT, 상한이면 LIMIT"처럼 고르는 기준을 명시</td></tr>
+<tr><td>216문장 표시, 중복 16~23건</td><td>"불리하지 않은 문장은 빼라"는 기준이 약함</td><td>불리한 결과가 없는 문장(단순 정의, 배당·대출 안내 등)은 빼고, 같은 문구는 한 번만 넣게 함</td></tr>
+<tr><td>진짜 인용 오류 3건</td><td>대소문자를 바꾸거나 떨어진 구절을 이어 붙임</td><td>인용은 이어진 한 구간만, 따옴표·대소문자·한자까지 원문 그대로</td></tr>
+</table>
 
-<h3>개선 3. SKILL v1 → v2 (지시문)</h3>
-<table><tr><th style="width:34%">v1에서 본 문제</th><th style="width:33%">원인</th><th>v2에서 바꾼 지시</th></tr>
-<tr><td>실행마다 216개 표시, 조항의 76%에 경고, 중복 16~23건</td><td>"불리한 결과가 없는 문장은 빼라"는 기준이 약함. 분류표마다 반복되는 안내 문구를 매번 넣음</td><td>불리한 결과가 없는 문장(단순 정의, 배당 없음 안내, 유리한 기준 등) 제외. 문구가 같은 문장은 한 번만</td></tr>
-<tr><td>'위험 높음' 41~45%, "애매해서 한 단계 높게 봤다"는 설명 반복</td><td>"애매하면 한 단계 높은 쪽" 규칙 + 약관을 21개로 나눠 보내 다른 묶음의 정의를 '알 수 없음'으로 처리</td><td>위험도는 원문에 적힌 결과로만. 확인할 수 없으면 중간까지. 다른 조항 참조만으로 올리지 않음</td></tr>
-<tr><td>조항·유형 일치도 0.64, 정답 7개의 유형이 실행마다 바뀜</td><td>"최초 1회 + 1년 미만 50%"처럼 한 문장에 위험 두 개인데 유형은 하나만 고르게 함</td><td>위험이 둘이면 나눠 인용. 유형 우선 기준(기간→WAIT, 상한→LIMIT, 정의→DEF, 면책→EXCL, 의무→DUTY, 환급 감소→COST)</td></tr>
-<tr><td>진짜 인용 오류 3건</td><td>대소문자 변경, 두 구간 이어 붙이기</td><td>인용은 이어진 한 구간만, 따옴표·대소문자·한자까지 그대로</td></tr></table>
-<h3>재검증 — 같은 입력, 같은 채점으로 v1(5회)과 v2(3회) 비교</h3>
-<table>{{V1V2_TABLE}}</table>
-{{V2_DISCUSSION}}
+<h3 class="pb">다시 확인한 결과 — v1(5번)과 v2(3번) 비교</h3>
+<p>입력 약관, 묶음 나누기, 채점 방법은 똑같이 두고 SKILL만 바꿔 비교했습니다.</p>
+<table>
+<tr><th>기준</th><th class="n">v1</th><th class="n">v2</th><th>결과</th></tr>
+<tr><td>① 정답 적중</td><td class="n">18/18</td><td class="n">18/18</td><td>그대로 (매번 다 찾음)</td></tr>
+<tr><td>② 인용 원문 일치</td><td class="n">99.7%</td><td class="n">100%</td><td>좋아짐 (586건 모두 일치)</td></tr>
+<tr><td>③ 같은 조항에 붙인 유형의 일치도</td><td class="n">0.64</td><td class="n">0.75</td><td>좋아짐</td></tr>
+<tr><td>③ 같은 문장에 붙인 위험도 일치율</td><td class="n">87.9%</td><td class="n">96.2%</td><td>좋아짐</td></tr>
+<tr><td>③ 정답 18개 중 유형이 매번 같은 것</td><td class="n">11개</td><td class="n">16개</td><td>좋아짐 (v1을 3번만 세어도 14개)</td></tr>
+<tr><td>④ 실행당 표시한 문장</td><td class="n">216개</td><td class="n">195개</td><td>조금 줄어듦 (여전히 많음)</td></tr>
+<tr><td>④ 같은 문장 중복 (실행당)</td><td class="n">18.6건</td><td class="n">15.7건</td><td><b>거의 그대로</b></td></tr>
+<tr><td>⑤ "위험 높음" 비율</td><td class="n">42.6%</td><td class="n">22.2%</td><td>좋아짐</td></tr>
+<tr><td>⑤ "애매해서 높게 봤다"는 설명 (실행당)</td><td class="n">약 22건</td><td class="n">0건</td><td>사라짐</td></tr>
+<tr><td>⑤ 정답의 위험도가 기대와 맞음</td><td class="n">92.2%</td><td class="n">81.5%</td><td><b>나빠짐</b> (아래 설명)</td></tr>
+</table>
+<div class="box">
+<p><b>나빠진 것 — 고친 규칙이 만든 부작용</b></p>
+<p>가장 중요한 정답 항목인 "암에서 제외되는 질병"(초기유방암·대장점막내암 등)의 위험도가 v1에서는 5번 모두 "높음"이었는데, v2에서는 3번 모두 "중간"이 되었습니다. 정의 조항은 "이 질병은 암에 해당하지 않습니다"라고만 쓰고, "그래서 보험금이 0원"이라는 결과는 다른 조항에 적혀 있습니다. 그래서 "원문에 적힌 결과로만 판단하라"는 v2 규칙이 이 항목을 낮춰 버렸습니다. 과장을 줄이려던 수정이 진짜 핵심 위험까지 낮춘 것입니다.</p>
+<p><b>다음 수정안(v3)</b>: "정의나 분류표가 어떤 질병을 '암'에서 뺀다고 쓰면, 그 질병은 암 진단보험금이 0원이므로 높음"이라는 규칙을 위험도 기준에 추가합니다.</p>
+</div>
+<p><b>고치지 못한 것.</b> 같은 문장 중복은 거의 줄지 않았습니다. 분류표마다 반복되는 같은 안내 문구를 조항마다 따로 넣는 경우가 많았고, 지시를 추가해도 바뀌지 않았습니다. 지시로 해결하기보다 결과를 모은 뒤 프로그램이 같은 문구를 하나로 묶는 편이 확실합니다. 또 단서("다만 ~")를 함께 적은 항목이 실행당 68건에서 47건으로 줄었는데, 표시한 문장이 줄어서인지 단서를 빠뜨려서인지는 직접 확인하지 못했습니다.</p>
 
 <h2>6. 한계와 다음 단계</h2>
 <ul>
-<li><b>정답지가 재현율만 잰다</b>: 상품요약서 18개는 "꼭 찾아야 할 것"이다. AI가 표시한 나머지 문장이 정말 불리한지(정밀도)는 사람이 라벨링한 표본이 없어 직접 재지 못했고, 표시 개수·중복·위험도 근거 같은 간접 지표로 봤다. 다음 단계는 조항 100개 정도를 직접 라벨링해 정밀도를 재는 것이다.</li>
-<li><b>모델 버전을 고정하지 못했다</b>: 아티팩트의 <code>sample</code> 기능은 기본 모델 등급을 쓰며 응답에 모델명이 오지 않았다. 같은 기간 안에서 v1·v2를 같은 경로로 실행해 비교는 공정하지만, 다른 시점의 재현성은 보장하지 않는다. 저장소의 <code>classify.py</code>는 모델을 지정해 API로 재현하는 경로다.</li>
-<li><b>분쟁 사례는 경향을 보여줄 뿐이다</b>: 11건은 분쟁까지 간 사례만 모은 것이라 보험금 지급 확률로 읽으면 안 된다. 사례 수를 늘리면 쟁점 유형별 판단 경향(소비자 유리 비율)을 보여줄 수 있다.</li>
-<li><b>범위</b>: 두 회사의 주계약 약관만 다뤘다. 실제 가입자는 특약에서 더 많이 다툰다(교보 통합약관 2,985쪽의 대부분이 특약).</li>
+<li><b>정답지는 "놓치지 않았는가"만 잽니다.</b> AI가 표시한 나머지 문장이 정말 불리한지는 사람이 직접 확인한 숫자가 없습니다. 다음 단계로 표시된 문장 40개 정도를 무작위로 뽑아 직접 확인하면 이 비율을 잴 수 있습니다.</li>
+<li><b>AI 모델 버전을 고정하지 못했습니다.</b> claude.ai의 기본 모델로 실행했고, 응답에 모델 이름이 나오지 않았습니다. v1과 v2는 같은 기간에 같은 방식으로 실행해 비교는 공정하지만, 나중에 똑같이 재현된다는 보장은 없습니다. 저장소의 <code>classify.py</code>는 모델을 지정해 API로 다시 실행하는 방법입니다.</li>
+<li><b>분쟁 사례는 경향을 보여줄 뿐입니다.</b> 11건은 분쟁까지 간 사례만 모은 것이라 보험금을 받을 확률로 읽으면 안 됩니다.</li>
+<li><b>범위가 좁습니다.</b> 두 회사의 주계약 약관만 다뤘습니다. 실제 다툼은 특약에서 더 많이 일어납니다. 교보 약관 2,985쪽도 대부분이 특약입니다.</li>
 </ul>
 
-<h2>부록 A. 재현 방법과 저장소 구성</h2>
-<pre>app/index.html, app/data.json   라이브 데모 (claude.ai 아티팩트로 게시)
-skill/SKILL_v1.md, SKILL_v2.md   SKILL 원본과 개선본, CHANGELOG.md
-prompts/v1.md, v2.md             앱이 보내는 지시문 (= SKILL 본문)
-src/parse_terms.py               PDF → 조 단위 JSONL (--gap: 띄어쓰기 복원)
-src/evaluate.py                  앱과 같은 규칙으로 채점
-app/results.json                 v1·v2 실행 결과 (데모의 「결과 파일 내려받기」로 받음)
-
-실행 위치별 동작: claude.ai 아티팩트에서는 세 화면이 모두 동작한다(Claude 호출과 결과 저장 포함).
-GitHub Pages에서는 비교 화면과 저장된 검증 결과는 그대로 보이고, 실시간 분석은 키워드 규칙으로 대체된다(Claude 호출 기능이 없음).
-data/terms, data/gold, data/cases, eval/</pre>
+<h2>부록 A. 저장소 구성과 다시 실행하는 방법</h2>
+<pre>app/index.html, data.json      라이브 데모 (claude.ai 아티팩트로 게시)
+app/demo_offline.html           로그인 없이 여는 보기용 데모 (실행 결과 포함)
+app/results.json                실제 실행 결과 전체 (v1 5회, v2 3회)
+skill/SKILL_v1.md, SKILL_v2.md   SKILL 원본과 개선본, 변경 기록(CHANGELOG.md)
+src/parse_terms.py              PDF → 조 단위 데이터 (--gap: 띄어쓰기 복원)
+src/evaluate.py                 앱과 같은 규칙으로 채점: python src/evaluate.py app/results.json
+data/terms, data/gold, data/cases   약관 조항, 정답지 18개, 분쟁 사례 11건</pre>
 <h2>부록 B. AI 사용 고지와 출처</h2>
-<p class="small">약관 분석은 Claude(claude.ai 아티팩트 <code>sample</code>, 기본 모델 등급)가 수행했다. 파서·앱·채점 코드, 분쟁 사례 조사, 이 보고서의 초안 작성에 Claude를 사용했고, 대상 선정·실행·결과 확인과 최종 판단은 본인이 했다.<br>
-출처: 삼성생명·교보생명 공시실 약관·상품요약서(2026). 한국소비자원 암보험 피해구제 분석(서울시 미디어허브, mediahub.seoul.go.kr/archives/2001318). 한국소비자원 2025년 보험 피해구제 분석(데일리메디, 2026.06.07). 분쟁 사례 11건의 출처 URL은 data/cases/cases.json.</p>
+<p class="small">약관 분석은 Claude(claude.ai 아티팩트의 기본 모델)가 수행했습니다. 파서·앱·채점 코드 작성, 분쟁 사례 조사, 이 보고서의 초안 작성에도 Claude를 사용했습니다. 대상 상품 선정, SKILL을 그대로 쓰기로 한 결정, 반복 실행과 결과 확인, 최종 판단은 본인이 했습니다.</p>
+<p class="small">출처: 삼성생명·교보생명 공시실 약관과 상품요약서(2026). 한국소비자원 암보험 피해구제 분석(서울시 미디어허브, mediahub.seoul.go.kr/archives/2001318). 한국소비자원 2025년 보험 피해구제 분석(데일리메디, 2026.06.07). 분쟁 사례 11건의 출처 URL은 data/cases/cases.json에 있습니다.</p>
 </body></html>

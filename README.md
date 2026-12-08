@@ -43,7 +43,7 @@ data/terms/     두 회사 주계약 약관 조 단위 JSONL (교보는 띄어�
 data/gold/      정답 체크리스트 18개 (보험사 상품요약서 기준)
 data/cases/     분쟁 사례 11건 (출처 링크 포함)
 eval/           v1·v2 실행 요약, 파싱 점검 결과
-report/         결과보고서 (report.html 틀 + fill_report.py로 수치 채움 → report.pdf)
+report/         결과보고서 (report.html → report.pdf, 그림 fig_compare.jpg)
 ```
 
 ## 실행해 보기
