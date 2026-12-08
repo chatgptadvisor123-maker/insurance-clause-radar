@@ -1,0 +1,410 @@
+{
+ "note": "앱 db analysis/summary(2026-12-08 03:52 KST 저장)에서 옮김. v1 수치는 호환 한자 보정 후 같은 채점기로 다시 계산한 값.",
+ "v1": {
+  "runs": 5,
+  "items_mean": 215.8,
+  "arts_mean": 79.6,
+  "arts_pct": 75.8,
+  "verb": "1076/1079",
+  "verb_pct": 99.72,
+  "loc_pct": 98.7,
+  "high_pct": 42.6,
+  "med_pct": 48.5,
+  "low_pct": 8.9,
+  "amb": [
+   19,
+   24,
+   25,
+   19,
+   22
+  ],
+  "noctx": [
+   23,
+   30,
+   23,
+   32,
+   30
+  ],
+  "dup": [
+   16,
+   17,
+   21,
+   16,
+   23
+  ],
+  "procHigh": [
+   4,
+   3,
+   5,
+   6,
+   3
+  ],
+  "jacArticle": 0.916,
+  "jacTypeLoc": 0.64,
+  "sev_agree": 87.9,
+  "gold_hit": "18/18 x5",
+  "gold_type_match": "76/90",
+  "gold_type_pct": 84.4,
+  "gold_sev_match": "83/90",
+  "gold_sev_pct": 92.2,
+  "gold_type_stable": "11/18",
+  "gold_first3": {
+   "type_match": "46/54",
+   "type_pct": 85.2,
+   "sev_match": "49/54",
+   "sev_pct": 90.7,
+   "type_stable": "14/18"
+  },
+  "exceptions": [
+   71,
+   71,
+   76,
+   62,
+   62
+  ],
+  "verb_before_fix": "1066/1079 (98.79%)"
+ },
+ "v2": {
+  "runs": 3,
+  "items_mean": 195.3,
+  "arts_mean": 71,
+  "arts_pct": 67.6,
+  "verb": "586/586",
+  "verb_pct": 100.0,
+  "loc_pct": 100.0,
+  "high_pct": 22.2,
+  "med_pct": 67.4,
+  "low_pct": 10.4,
+  "amb": [
+   0,
+   0,
+   0
+  ],
+  "noctx": [
+   0,
+   0,
+   1
+  ],
+  "dup": [
+   17,
+   17,
+   13
+  ],
+  "procHigh": [
+   0,
+   0,
+   0
+  ],
+  "jacArticle": 0.919,
+  "jacTypeLoc": 0.752,
+  "sev_agree": 96.2,
+  "gold_hit": "18/18 x3",
+  "gold_type_match": "51/54",
+  "gold_type_pct": 94.4,
+  "gold_sev_match": "44/54",
+  "gold_sev_pct": 81.5,
+  "gold_type_stable": "16/18",
+  "exceptions": [
+   48,
+   49,
+   44
+  ]
+ },
+ "v1_runs": [
+  {
+   "id": "v1-1796650144950",
+   "n": 214,
+   "verb": 213,
+   "loc": 211,
+   "amb": 19,
+   "noctx": 23,
+   "dup": 16,
+   "high": 91,
+   "med": 104,
+   "low": 19,
+   "procHigh": 4,
+   "arts": 80
+  },
+  {
+   "id": "v1-1796650884434",
+   "n": 214,
+   "verb": 214,
+   "loc": 212,
+   "amb": 24,
+   "noctx": 30,
+   "dup": 17,
+   "high": 96,
+   "med": 101,
+   "low": 17,
+   "procHigh": 3,
+   "arts": 81
+  },
+  {
+   "id": "v1-1796651733217",
+   "n": 215,
+   "verb": 215,
+   "loc": 214,
+   "amb": 25,
+   "noctx": 23,
+   "dup": 21,
+   "high": 88,
+   "med": 108,
+   "low": 19,
+   "procHigh": 5,
+   "arts": 80
+  },
+  {
+   "id": "v1-1796652821526",
+   "n": 214,
+   "verb": 213,
+   "loc": 211,
+   "amb": 19,
+   "noctx": 32,
+   "dup": 16,
+   "high": 92,
+   "med": 102,
+   "low": 20,
+   "procHigh": 6,
+   "arts": 78
+  },
+  {
+   "id": "v1-1796653640903",
+   "n": 222,
+   "verb": 221,
+   "loc": 217,
+   "amb": 22,
+   "noctx": 30,
+   "dup": 23,
+   "high": 93,
+   "med": 108,
+   "low": 21,
+   "procHigh": 3,
+   "arts": 79
+  }
+ ],
+ "v2_runs": [
+  {
+   "id": "v2-1796667521881",
+   "n": 194,
+   "verb": 194,
+   "loc": 194,
+   "amb": 0,
+   "noctx": 0,
+   "dup": 17,
+   "high": 45,
+   "med": 132,
+   "low": 17,
+   "procHigh": 0,
+   "arts": 70,
+   "exc": 48,
+   "ms": 1953120
+  },
+  {
+   "id": "v2-1796668211827",
+   "n": 193,
+   "verb": 193,
+   "loc": 193,
+   "amb": 0,
+   "noctx": 0,
+   "dup": 17,
+   "high": 41,
+   "med": 128,
+   "low": 24,
+   "procHigh": 0,
+   "arts": 72,
+   "exc": 49,
+   "ms": 1866150
+  },
+  {
+   "id": "v2-1796668866995",
+   "n": 199,
+   "verb": 199,
+   "loc": 199,
+   "amb": 0,
+   "noctx": 1,
+   "dup": 13,
+   "high": 44,
+   "med": 135,
+   "low": 20,
+   "procHigh": 0,
+   "arts": 71,
+   "exc": 44,
+   "ms": 1892946
+  }
+ ],
+ "v2_pairs": [
+  {
+   "jacArticle": 0.919,
+   "jacTypeLoc": 0.762,
+   "quoteMatched": 163,
+   "sevSameOfMatched": 155
+  },
+  {
+   "jacArticle": 0.905,
+   "jacTypeLoc": 0.766,
+   "quoteMatched": 170,
+   "sevSameOfMatched": 165
+  },
+  {
+   "jacArticle": 0.932,
+   "jacTypeLoc": 0.729,
+   "quoteMatched": 167,
+   "sevSameOfMatched": 161
+  }
+ ],
+ "v1_pairs_rescored": [
+  {
+   "jacArticle": 0.882,
+   "jacTypeLoc": 0.645,
+   "quoteMatched": 184,
+   "sevSameOfMatched": 162
+  },
+  {
+   "jacArticle": 0.871,
+   "jacTypeLoc": 0.62,
+   "quoteMatched": 174,
+   "sevSameOfMatched": 156
+  },
+  {
+   "jacArticle": 0.915,
+   "jacTypeLoc": 0.716,
+   "quoteMatched": 175,
+   "sevSameOfMatched": 151
+  },
+  {
+   "jacArticle": 0.904,
+   "jacTypeLoc": 0.61,
+   "quoteMatched": 179,
+   "sevSameOfMatched": 155
+  },
+  {
+   "jacArticle": 0.94,
+   "jacTypeLoc": 0.658,
+   "quoteMatched": 176,
+   "sevSameOfMatched": 156
+  },
+  {
+   "jacArticle": 0.939,
+   "jacTypeLoc": 0.645,
+   "quoteMatched": 183,
+   "sevSameOfMatched": 150
+  },
+  {
+   "jacArticle": 0.951,
+   "jacTypeLoc": 0.586,
+   "quoteMatched": 182,
+   "sevSameOfMatched": 164
+  },
+  {
+   "jacArticle": 0.904,
+   "jacTypeLoc": 0.6,
+   "quoteMatched": 174,
+   "sevSameOfMatched": 157
+  },
+  {
+   "jacArticle": 0.916,
+   "jacTypeLoc": 0.665,
+   "quoteMatched": 183,
+   "sevSameOfMatched": 166
+  },
+  {
+   "jacArticle": 0.938,
+   "jacTypeLoc": 0.652,
+   "quoteMatched": 178,
+   "sevSameOfMatched": 154
+  }
+ ],
+ "gold_v2": {
+  "SS-G1": [
+   "medium DEF",
+   "medium DEF",
+   "medium DEF"
+  ],
+  "SS-G2": [
+   "medium WAIT",
+   "medium WAIT",
+   "medium WAIT"
+  ],
+  "SS-G3": [
+   "high WAIT",
+   "high WAIT",
+   "high WAIT"
+  ],
+  "SS-G4": [
+   "medium LIMIT",
+   "medium LIMIT",
+   "medium LIMIT"
+  ],
+  "SS-G5": [
+   "high DUTY",
+   "high DUTY",
+   "high DUTY"
+  ],
+  "SS-G6": [
+   "high WAIT",
+   "high WAIT",
+   "high WAIT"
+  ],
+  "SS-G7": [
+   "high DUTY",
+   "high WAIT",
+   "high DUTY"
+  ],
+  "SS-G8": [
+   "high EXCL",
+   "high EXCL",
+   "high EXCL"
+  ],
+  "SS-G9": [
+   "high COST",
+   "high COST",
+   "high COST"
+  ],
+  "KB-G1": [
+   "medium DEF",
+   "medium DEF",
+   "medium DEF"
+  ],
+  "KB-G2": [
+   "medium WAIT",
+   "medium WAIT",
+   "medium WAIT"
+  ],
+  "KB-G3": [
+   "high WAIT",
+   "high WAIT",
+   "medium WAIT"
+  ],
+  "KB-G4": [
+   "medium LIMIT",
+   "medium LIMIT",
+   "medium LIMIT"
+  ],
+  "KB-G5": [
+   "high DUTY",
+   "high DUTY",
+   "high DUTY"
+  ],
+  "KB-G6": [
+   "high DEF",
+   "high DEF",
+   "high WAIT"
+  ],
+  "KB-G7": [
+   "high DUTY",
+   "high DUTY",
+   "high DUTY"
+  ],
+  "KB-G8": [
+   "high EXCL",
+   "high EXCL",
+   "high EXCL"
+  ],
+  "KB-G9": [
+   "medium COST",
+   "medium COST",
+   "medium COST"
+  ]
+ },
+ "v2_avg_minutes_per_run": 31.7
+}

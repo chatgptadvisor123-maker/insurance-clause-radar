@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>암보험 약관 형광펜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 검토 도구. 결론과 근거를 먼저.
+   IDEA: 형광펜과 빨간 펜으로 표시한 약관 원문 — 표시는 반드시 원문 위에만.
+   PICTURE: 도구 자체. 원문 위 하이라이트와 여백 메모.
+   COLOUR/TYPE: 흰 종이, 남색 잉크, 형광 노랑(중간), 빨강(높음). IBM Plex Sans KR + 원문은 Noto Serif KR.
+   LAYOUT: 상단 탭 3개(두 회사 비교 / 실시간 분석 / 검증), 본문 1240px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1620);--ink:light-dark(#12213a,#e7ecf3);--mute:light-dark(#5a6678,#9aa6b8);--line:light-dark(#dfe3ea,#2a3443);--card:light-dark(#f6f7f9,#16202c);--hi:light-dark(#ffe45c,#8a7314);--hiText:light-dark(#12213a,#fff6c8);--red:light-dark(#d62839,#ff6b78);--redBg:light-dark(#fde3e6,#4a1d24);--ok:light-dark(#1f7a4d,#5fd39a);--blue:light-dark(#1d4ed8,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:28px;height:12px;background:var(--hi);transform:skew(-12deg);border-radius:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.status{margin-left:auto;font-size:13px;color:var(--mute)}
+</style>
+<header><div class="wrap top">
+  <div class="brand"><i aria-hidden="true"></i>암보험 약관 형광펜</div>
+  <nav><a href="#compare" data-v="compare">두 회사 비교</a><a href="#live" data-v="live">실시간 분석</a><a href="#check" data-v="check">검증</a></nav>
+  <div class="status" id="status">불러오는 중…</div>
+</div></header>
+
+<style>
+.view{display:none;padding-block:28px 64px}.view.on{display:block}
+.lede{font-size:clamp(26px,3.4vw,40px);font-weight:700;max-width:22ch;margin-bottom:10px}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.q{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.q input{flex:1 1 280px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;background:var(--card);border-color:transparent}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h3{font-size:18px;margin-bottom:2px}.col .meta{font-size:13px;color:var(--mute);margin-bottom:12px}
+.bars{display:grid;gap:4px;margin-bottom:14px;font-size:13px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center}
+.bar b{display:block;height:10px;border-radius:3px;background:var(--ink);opacity:.8}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.item .head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:6px}
+.tag{padding:2px 8px;border-radius:6px;background:var(--card);font-weight:500;white-space:nowrap}
+.sev-high{background:var(--redBg);color:var(--red)}.sev-medium{background:var(--hi);color:var(--hiText)}.sev-low{background:var(--card);color:var(--mute)}
+.quote{font-family:"Noto Serif KR",serif;font-size:15px;background:linear-gradient(transparent 45%,var(--hi) 45%);color:var(--ink);padding:0 2px}
+.item.high .quote{background:linear-gradient(transparent 45%,var(--redBg) 45%)}
+.plain{margin:6px 0 0;font-size:15px}
+.ask{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.bad{color:var(--red);font-weight:700}
+details.art summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:6px}
+.arttext{white-space:pre-wrap;font-family:"Noto Serif KR",serif;font-size:14px;line-height:1.75;background:var(--card);padding:12px;border-radius:8px;margin-top:6px;max-height:340px;overflow:auto}
+mark{background:var(--hi);color:var(--hiText);padding:0 1px}mark.high{background:var(--redBg);color:var(--red)}
+.expect{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.expect h4{margin:0 0 6px;font-size:15px}.expect .arttext{max-height:none;margin:0;background:transparent;padding:0}
+.riskh{font-size:15px;font-weight:700;margin:4px 0 8px}
+.cases{margin-top:28px}.cases h2{font-size:22px;margin-bottom:6px}
+.case{border-left:4px solid var(--line);padding:6px 0 6px 14px;margin:12px 0}
+.case.pro{border-color:var(--ok)}.case.con{border-color:var(--red)}.case.mid{border-color:var(--hi)}
+.case .t{font-weight:700}.case .m{font-size:13px;color:var(--mute)}
+.case a{color:var(--blue);overflow-wrap:anywhere}
+.empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:12px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main>
+<section class="view wrap" id="v-compare">
+  <h1 class="lede">같은 암보험, 회사마다 다른 함정</h1>
+  <p class="sub">궁금한 보장을 입력하면 회사마다 <b>약속한 기본 보장(기대)</b>을 먼저 보여주고, 그 아래에 그 약속을 줄이거나 막는 약관 문장(위험)을 원문 그대로 보여줍니다. 맨 아래에는 비슷한 쟁점의 실제 분쟁 결과를 붙입니다.</p>
+  <div class="q"><input id="cq" placeholder="예: 갑상선암, 1년 이내, 알릴 의무" aria-label="찾을 보장이나 단어"><select id="cver" aria-label="분석 결과 버전"></select></div>
+  <div class="chips" id="cchips"></div>
+  <div class="cols" id="ccols"></div>
+  <div class="cases" id="ccases"></div>
+</section>
+
+<style>
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.live{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.7 "Noto Serif KR",serif;background:var(--bg);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.go[disabled]{opacity:.5;cursor:wait}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.score div{background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px}
+.score b{display:block;font-size:22px;line-height:1.2}
+.src{white-space:pre-wrap;font-family:"Noto Serif KR",serif;font-size:15px;line-height:1.8;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:520px;overflow:auto}
+pre.raw{white-space:pre-wrap;font-size:12px;background:var(--card);padding:10px;border-radius:8px;max-height:260px;overflow:auto}
+</style>
+<section class="view wrap" id="v-live">
+  <h1 class="lede">약관 문장을 넣으면, 그 자리에서</h1>
+  <p class="sub">붙여넣은 약관을 Claude가 읽고 위험 조항을 고릅니다. 화면은 Claude가 내놓은 인용문이 입력 원문에 글자 그대로 있는지 직접 대조하고, 원문에 없는 인용은 빨간색으로 표시합니다.</p>
+  <div class="live">
+    <div>
+      <div class="row"><select id="lex" aria-label="예시 불러오기"><option value="">예시 불러오기…</option></select><select id="lver" aria-label="프롬프트 버전"></select></div>
+      <textarea id="lin" aria-label="분석할 약관 텍스트" placeholder="약관 문장을 붙여넣으세요."></textarea>
+      <div class="row"><button class="go" id="lgo">위험 조항 찾기</button><span class="note" id="lnote"></span></div>
+    </div>
+    <div>
+      <div class="score" id="lscore"></div>
+      <div id="lout"><p class="empty">왼쪽에 약관을 넣고 버튼을 누르면 결과가 여기에 나타납니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--card)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hit{color:var(--ok);font-weight:700}.miss{color:var(--red);font-weight:700}
+.runbox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+progress{width:min(420px,100%);height:12px}
+h2.s{font-size:22px;margin:28px 0 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="view wrap" id="v-check">
+  <h1 class="lede">AI가 정말 맞게 찾았나</h1>
+  <p class="sub">보험사가 직접 쓴 상품요약서의 '보험금 지급 제한' 안내 18개를 정답지로 두고, 두 회사 주계약 약관 전체(105개 조항)를 분석한 결과와 비교합니다. 인용문은 해당 조항 원문과 글자 단위로 대조합니다. v1은 직접 만든 insurance-clause-risk SKILL 본문을 그대로 지시문으로 씁니다.</p>
+  <div class="runbox"><button class="go" id="run-v1">v1 전체 실행</button><button class="go" id="run-v2">v2 3회 연속 실행</button><button id="exp">분석 요약 저장</button><button id="sched">03:15 자동 실행 예약</button><button id="dl" hidden>결과 파일 내려받기</button><progress id="rprog" max="1" value="0" hidden></progress><span class="note" id="rnote"></span></div>
+  <p class="note">전체 실행은 조항 묶음(21개)마다 Claude를 한 번씩 부르며 1회에 약 12분 걸립니다. v2는 반복 일관성을 보려고 3번 연달아 실행합니다. 그동안 이 탭을 열어 두세요. 결과는 이 페이지에 저장되어 비교 탭에도 쓰입니다.</p>
+  <h2 class="s">버전별 지표</h2><div class="scroll" id="cmetrics"></div>
+  <h2 class="s">정답 항목별 적중</h2><div class="scroll" id="cgold"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// PDF에서 한자 일부가 호환용 한자(U+F900~FAFF, 예: 連→U+F99A)로 추출되어, 같은 글자인데도 대조에 실패하던 문제를 보정한다
+const norm=s=>String(s||'').replace(/[\uF900-\uFAFF]/g,c=>c.normalize('NFKC')).replace(/\s+/g,'');
+const TYPES={EXCL:'보장 제외',WAIT:'보장개시·감액',LIMIT:'한도·횟수',DEF:'좁은 정의',DUTY:'알릴 의무',COST:'자기부담·환급',PROC:'절차'};
+const SEV={high:'높음',medium:'중간',low:'낮음'};
+const HARNESS='\n\n---\n## 이번 입력에 대한 안내\n아래 입력은 보험사 주계약 약관을 조 단위로 나눈 것이다. 각 조는 "### [조항ID] 제N조 (제목)" 머리줄 아래에 원문이 이어진다. 머리줄은 위치 안내일 뿐 원문 인용에 넣지 않는다.\n\n';
+const S={d:null,runs:{},db:null,sample:null,busy:false};
+
+const load=async()=>{
+  try{S.d=await (await fetch('data.json')).json()}catch(e){$('#status').textContent='데이터를 불러오지 못했습니다.';return}
+  try{const r=await fetch('results.json');if(r.ok){const j=await r.json();for(const run of j.runs||[])S.runs[run.id]=run}}catch(e){}
+  S.byCid=Object.fromEntries(S.d.clauses.map(c=>[c.cid,c]));
+  setup();route();
+};
+
+const latest=v=>Object.values(S.runs).filter(r=>r.version===v&&r.done).sort((a,b)=>b.started-a.started)[0];
+const VL={v1:'v1 · 내 SKILL 원문',v2:'v2 · 개선한 SKILL'};
+const verOpts=()=>{const vs=Object.keys(S.d.prompts);return vs.map(v=>`<option value="${v}">${VL[v]||v}${latest(v)?'':' (결과 없음)'}</option>`).join('')};
+
+function setup(){
+  $('#cver').innerHTML=verOpts();$('#lver').innerHTML=Object.keys(S.d.prompts).map(v=>`<option value="${v}">${VL[v]||v}</option>`).join('');
+  const vs=Object.keys(S.d.prompts);$('#cver').value=vs.find(v=>latest(v))? [...vs].reverse().find(v=>latest(v)):vs[0];$('#lver').value=vs[vs.length-1];
+  const presets=['갑상선암','1년','90일','최초 1회','알릴 의무','유방암','대장점막내암','해약환급금','고의'];
+  $('#cchips').innerHTML=presets.map(p=>`<button class="chip" aria-pressed="false" data-q="${esc(p)}">${esc(p)}</button>`).join('');
+  $('#cchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('#cq').value=b.dataset.q;renderCompare()};
+  $('#cq').oninput=renderCompare;$('#cver').onchange=renderCompare;
+  const ex=[['SS-4','삼성 제4조 보험금 지급 세부규정'],['KB-7','교보 제7조 보험금의 지급사유'],['KB-5','교보 제5조 특정갑상선암 정의'],['SS-14','삼성 제14조 알릴 의무 위반의 효과'],['KB-22','교보 제22조 계약의 무효']];
+  $('#lex').innerHTML+=ex.map(([c,t])=>`<option value="${c}">${esc(t)}</option>`).join('');
+  $('#lex').onchange=e=>{const c=S.byCid[e.target.value];if(c)$('#lin').value=`${c.article} (${c.title})\n${c.text}`};
+  $('#lgo').onclick=liveRun;$('#sched').onclick=schedule;$('#dl').onclick=downloadResults;$('#exp').onclick=exportAll;$('#run-v1').onclick=()=>fullRun('v1');$('#run-v2').onclick=runV2x3;
+  if(!S.d.prompts.v2)$('#run-v2').hidden=true;
+  $('#status').textContent=`조항 ${S.d.clauses.length}개 · 사례 ${S.d.cases.length}건`;
+  connect();
+}
+
+async function connect(){
+  if(!window.claude?.use)return liveAvail();
+  try{S.sample=await window.claude.use('sample')}catch(e){}
+  try{S.db=await window.claude.use('db')}catch(e){}
+  liveAvail();
+  if(S.db){$('#exp').disabled=true;$('#exp').textContent='결과 불러오는 중…';try{const q=await S.db.collection('runs').get();for(const d of q.docs){const r=d.data();if(r&&r.id&&!S.runs[r.id]){S.runs[r.id]={...r};}}
+    for(const r of Object.values(S.runs))if(!r.items&&r.fromDb){const b=await S.db.collection('runs/'+r.id+'/batches').get();r.items=b.docs.flatMap(x=>(x.data().items||[]).map(y=>({...y})))}
+    $('#cver').innerHTML=verOpts();route()}catch(e){$('#rnote').textContent='저장된 결과를 불러오지 못했습니다: '+(e.code||e.message)}$('#exp').disabled=false;$('#exp').textContent='분석 요약 저장'}
+}
+function liveAvail(){window.claude?.use&&window.claude.use('downloads').then(d=>{if(d)$('#dl').hidden=false}).catch(()=>{});const on=!!S.sample;$('#lnote').textContent=on?'Claude 연결됨':'이 화면에서는 Claude를 부를 수 없어 규칙 기반(키워드) 분석으로 대신합니다.';['#run-v1','#run-v2','#sched'].forEach(s=>$(s).disabled=!on||!S.db)}
+
+function route(){const v=(location.hash||'#compare').slice(1);const ok=['compare','live','check'].includes(v)?v:'compare';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+ok));
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(ok==='compare')renderCompare();if(ok==='check')renderCheck()}
+addEventListener('hashchange',route);
+
+/* ---------- 공통: 인용 대조와 지표 ---------- */
+// SKILL은 위치를 '제4조②3'처럼 쓰므로, 인용문이 실제로 들어 있는 조항을 찾아 조항ID(cid)를 붙인다.
+function resolve(it,cids){const raw=it.location;const qn=norm(it.quote);const pool=cids.map(c=>S.byCid[c]).filter(Boolean);
+  const hit=qn.length>3?pool.find(c=>norm(c.text).includes(qn)):null;const art=String(raw||'').match(/제\s*(\d+)\s*조(?:\s*의\s*(\d+))?|별표\s*(\d+)/);
+  const stated=art?(art[3]?'별표'+art[3]:art[1]+(art[2]?'의'+art[2]:'')):null;const co=pool[0]?.company;
+  const statedCid=stated&&co?co+'-'+stated:(S.byCid[raw]?raw:null);
+  return {...it,loc_raw:raw,location:hit?hit.cid:(statedCid||raw),loc_stated:statedCid}}
+function checkItems(items){return items.map(it=>{const c=S.byCid[it.location];const qn=norm(it.quote);
+  const inArt=!!c&&qn.length>3&&norm(c.text).includes(qn)&&(!it.loc_stated||it.loc_stated===it.location);
+  const anywhere=inArt||(qn.length>3&&S.d.clauses.some(x=>norm(x.text).includes(qn)));
+  return {...it,verbatim:anywhere,locOk:inArt,typeOk:!!TYPES[it.risk_type],company:(it.location||'').split('-')[0]}})}
+function goldHits(items){return S.d.gold.map(g=>{const hit=items.find(it=>it.verbatim&&g.targets.includes(it.location)&&g.keywords.some(k=>norm(it.quote+' '+(it.plain||'')).includes(norm(k))));return {...g,hit}})}
+function metrics(run){const it=run.items||[];const gh=goldHits(it);const sev=k=>it.filter(x=>x.severity===k).length;
+  return {n:it.length,verb:it.filter(x=>x.verbatim).length,loc:it.filter(x=>x.locOk).length,type:it.filter(x=>x.typeOk).length,gold:gh.filter(g=>g.hit).length,goldN:gh.length,
+    high:sev('high'),med:sev('medium'),low:sev('low'),procHigh:it.filter(x=>x.risk_type==='PROC'&&x.severity==='high').length,
+    arts:new Set(it.map(x=>x.location)).size,calls:(run.batches||[]).length,fails:(run.batches||[]).filter(b=>!b.ok).length,
+    amb:it.filter(x=>/한 ?단계|애매/.test(x.plain||'')).length,noctx:it.filter(x=>/발췌문/.test(x.plain||'')).length,
+    dup:(()=>{const seen=new Set();let d=0;for(const x of it){const k=norm(x.quote);if(seen.has(k))d++;seen.add(k)}return d})()}}
+
+function parseJSON(t){const m=String(t||'').match(/```jsonl?\s*\n([\s\S]*?)```/);if(m){const L=m[1].split('\n').map(l=>l.trim()).filter(l=>l.startsWith('{')).map(l=>{try{return JSON.parse(l.replace(/,$/,''))}catch(e){return null}}).filter(Boolean);if(L.length)return L}
+  let s=String(t||'').replace(/```(?:jsonl?)?/g,'');const a=s.indexOf('['),b=s.lastIndexOf(']');
+  if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e){}}
+  return s.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('{')).map(l=>{try{return JSON.parse(l.replace(/,$/,''))}catch(e){return null}}).filter(Boolean)}
+
+function itemCard(it,withArt){const c=S.byCid[it.location];const sev=it.severity||'low';
+  return `<div class="item ${sev==='high'?'high':''}"><div class="head"><span class="tag sev-${esc(sev)}">위험 ${esc(SEV[sev]||sev)}</span><span class="tag">${esc(TYPES[it.risk_type]||it.risk_type)}</span><span class="tag">${esc(c?c.article+' '+c.title:it.location)}</span>${it.verbatim===false?'<span class="bad">원문에 없는 인용</span>':''}</div>
+  <span class="quote">${esc(it.quote)}</span>${it.exception&&it.exception!=='null'?`<p class="ask">단서: ${esc(it.exception)}</p>`:''}
+  <p class="plain">${esc(it.plain)}</p>${it.question?`<p class="ask">물어볼 것: ${esc(it.question)}</p>`:''}
+  ${withArt&&c?`<details class="art"><summary>조항 원문 보기</summary><div class="arttext">${markText(c.text,[it])}</div></details>`:''}</div>`}
+
+function markText(text,items){const spans=[];for(const it of items){const q=String(it.quote||'');if(q.length<4)continue;
+    let i=text.indexOf(q);if(i<0){const r=fuzzyFind(text,q);if(r)spans.push([r[0],r[1],it.severity]);continue}spans.push([i,i+q.length,it.severity])}
+  spans.sort((a,b)=>a[0]-b[0]);let out='',p=0;for(const[s,e,sv]of spans){if(s<p)continue;out+=esc(text.slice(p,s))+`<mark class="${sv==='high'?'high':''}">`+esc(text.slice(s,e))+'</mark>';p=e}
+  return out+esc(text.slice(p))}
+function fuzzyFind(text,q){const qn=norm(q);if(qn.length<4)return null;const map=[];let flat='';for(let i=0;i<text.length;i++){if(!/\s/.test(text[i])){map.push(i);flat+=text[i]}}
+  const k=flat.indexOf(qn);return k<0?null:[map[k],map[k+qn.length-1]+1]}
+
+/* ---------- 두 회사 비교 ---------- */
+// 기대: 각 회사가 지급사유 조항에서 약속한 기본 보장. AI 분석 없이 약관 원문을 그대로 보여준다.
+const EXPECT={SS:[['SS-3',null]],KB:[['KB-7',null],['KB-별표1','(주)']]};
+function expectCard(co,q){const parts=EXPECT[co].map(([cid,cut])=>{const c=S.byCid[cid];if(!c)return '';let t=c.text;if(cut&&t.includes(cut))t=t.slice(0,t.indexOf(cut));
+    let h=esc(t);if(q){const qe=esc(q);h=h.split(qe).join(`<mark>${qe}</mark>`)}return `<div class="arttext"><b>${esc(c.article)} ${esc(c.title.split(' (')[0])}</b>\n${h}</div>`}).join('');
+  const hasQ=q&&EXPECT[co].some(([cid])=>norm(S.byCid[cid]?.text).includes(norm(q)));
+  return `<div class="expect"><h4>기대: 이 상품이 약속하는 기본 보장</h4>${q?`<p class="note">${hasQ?`'${esc(q)}'이(가) 지급 조건에 직접 나옵니다.`:`'${esc(q)}'은(는) 지급 조건에 따로 적혀 있지 않습니다. 일반 '암' 기준이 적용되는지 아래 위험 문장의 정의를 확인하세요.`}</p>`:''}${parts}</div>`}
+
+function renderCompare(){if(!S.d)return;const v=$('#cver').value;const run=latest(v);const q=$('#cq').value.trim();
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===q));
+  if(!run){$('#ccols').innerHTML=S.d.companies.map(co=>`<div class="col"><h3>${esc(co.name)}</h3><div class="meta">${esc(co.product)}</div>${expectCard(co.id,q)}<p class="empty">위험 문장 분석 결과가 아직 없습니다. claude.ai에서 검증 탭의 전체 실행을 하거나, 내려받은 results.json을 app 폴더에 두면 채워집니다.</p></div>`).join('');$('#ccases').innerHTML='';return}
+  const items=checkItems(run.items||[]).filter(x=>x.verbatim);const qn=norm(q);
+  const match=it=>!qn||norm(it.quote+(it.plain||'')+(S.byCid[it.location]?.title||'')).includes(qn);
+  const order={high:0,medium:1,low:2};
+  $('#ccols').innerHTML=S.d.companies.map(co=>{const all=items.filter(x=>x.company===co.id);const sel=all.filter(match).sort((a,b)=>(order[a.severity]??3)-(order[b.severity]??3));
+    const cnt=Object.keys(TYPES).map(t=>[t,all.filter(x=>x.risk_type===t).length]).filter(x=>x[1]);const mx=Math.max(1,...cnt.map(x=>x[1]));
+    return `<div class="col"><h3>${esc(co.name)}</h3><div class="meta">${esc(co.product)} · ${esc(co.doc)}</div>${expectCard(co.id,q)}
+    <div class="riskh">위험: 이 약속을 줄이거나 막는 문장 ${q?`'${esc(q)}' 관련 ${sel.length}개`:`${all.length}개`}</div>
+    ${q?'':`<div class="bars">${cnt.map(([t,n])=>`<div class="bar"><span>${TYPES[t]}</span><b style="width:${n/mx*100}%"></b><span class="n">${n}</span></div>`).join('')}</div>`}
+    ${sel.slice(0,q?40:12).map(it=>itemCard(it,true)).join('')||'<p class="empty">관련 문장을 찾지 못했습니다.</p>'}${!q&&sel.length>12?`<p class="note">위험도 순 상위 12개만 보입니다. 단어를 입력해 좁혀 보세요.</p>`:''}</div>`}).join('');
+  const types=new Set(items.filter(match).map(x=>x.risk_type));
+  const cs=S.d.cases.filter(c=>qn?(norm(c.topic+c.summary+c.keywords.join('')).includes(qn)||c.keywords.some(k=>qn.includes(norm(k)))):true).slice(0,q?6:4);
+  const cls={'소비자 유리':'pro','보험사 유리':'con','일부 인정':'mid'};
+  $('#ccases').innerHTML=`<h2>비슷한 쟁점의 실제 분쟁</h2><p class="note">분쟁까지 간 사례만 모은 것이라 실제 지급 확률을 뜻하지 않습니다. 판단 경향을 보는 자료입니다.</p>`+
+    (cs.map(c=>`<div class="case ${cls[c.outcome]||''}"><div class="t">${esc(c.topic)} — ${esc(c.outcome)}</div><div class="m">${esc(c.forum)} · ${esc(c.date)} · 관련 유형: ${esc(TYPES[c.risk_type])}</div><p>${esc(c.summary)}</p><a href="${c.url.startsWith('https://')?esc(c.url):'#'}" target="_blank" rel="noopener">출처: ${esc(c.source)}</a></div>`).join('')||'<p class="empty">관련 사례가 없습니다.</p>')}
+
+/* ---------- 실시간 분석 ---------- */
+const RULES=[['EXCL',/지급하지\s*않|보상하지\s*않|제외합니다|제외한다/],['WAIT',/보장개시일|\d+\s*일이\s*(지난|되는)|1년\s*(이내|미만)/],['LIMIT',/최초\s*1\s*회|한도|1회에\s*한/],['DUTY',/알릴\s*의무|알려야|해지할\s*수/],['DEF',/정의|이라\s*함은|말합니다/],['COST',/해약환급금|공제/]];
+function ruleBased(text){const out=[];text.split(/(?<=다\.)\s+|\n/).forEach(s=>{for(const[t,re]of RULES)if(re.test(s)&&s.length>8){out.push({location:'입력',quote:s.trim(),risk_type:t,severity:t==='EXCL'||t==='DUTY'?'high':'medium',plain:'규칙 기반 표시입니다. 키워드만 보고 골랐으므로 직접 확인이 필요합니다.'});break}});return out}
+
+async function liveRun(){const text=$('#lin').value.trim();if(!text||S.busy)return;const v=$('#lver').value;S.busy=true;$('#lgo').disabled=true;const t0=performance.now();
+  $('#lout').innerHTML='<p class="empty">Claude가 읽는 중…</p>';$('#lscore').innerHTML='';let items=[],raw='';
+  try{if(S.sample){const r=await S.sample(S.d.prompts[v]+'\n\n## 입력 약관\n<<<\n'+text+'\n>>>',{onText:({text:t})=>{$('#lout').innerHTML=`<pre class="raw">${esc(t.slice(-1500))}</pre>`}});raw=r.text;items=parseJSON(raw)}
+    else items=ruleBased(text)}
+  catch(e){$('#lout').innerHTML=`<p class="empty">${e.code==='rate_limited'?'잠시 후 다시 시도해 주세요(호출 한도).':e.code==='not_granted'?'Claude 호출이 허용되지 않았습니다.':'분석에 실패했습니다: '+esc(e.message||e.code)}</p>`;S.busy=false;$('#lgo').disabled=false;return}
+  const tn=norm(text);items=items.map(it=>({...it,verbatim:norm(it.quote).length>3&&tn.includes(norm(it.quote)),typeOk:!!TYPES[it.risk_type]}));
+  const sec=((performance.now()-t0)/1000).toFixed(1);const vb=items.filter(x=>x.verbatim).length;
+  $('#lscore').innerHTML=`<div><b>${items.length}</b>찾은 조항</div><div><b class="${vb<items.length?'bad':''}">${vb}/${items.length}</b>인용이 원문과 일치</div><div><b>${items.filter(x=>x.typeOk).length}/${items.length}</b>유형 코드 정상</div><div><b>${items.filter(x=>x.severity==='high').length}</b>위험 높음</div><div><b>${sec}초</b>${S.sample?'프롬프트 '+esc(v):'규칙 기반'}</div>`;
+  $('#lout').innerHTML=`<div class="src">${markText(text,items.filter(x=>x.verbatim))}</div>`+items.map(it=>itemCard(it,false)).join('')+(raw?`<details class="art"><summary>Claude 원본 응답 보기</summary><pre class="raw">${esc(raw)}</pre></details>`:'');
+  S.busy=false;$('#lgo').disabled=false}
+
+/* ---------- 전체 실행(검증) ---------- */
+function batches(){const out=[];for(const co of S.d.companies){let cur=[],len=0;for(const c of S.d.clauses.filter(x=>x.company===co.id)){const blk=`### [${c.cid}] ${c.article} (${c.title})\n${c.text}\n`;
+  if(len+blk.length>4500&&cur.length){out.push({co:co.id,cids:cur.map(x=>x.cid),text:cur.map(x=>x.blk).join('\n')});cur=[];len=0}cur.push({cid:c.cid,blk});len+=blk.length}
+  if(cur.length)out.push({co:co.id,cids:cur.map(x=>x.cid),text:cur.map(x=>x.blk).join('\n')})}return out}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function fullRun(v){if(S.busy||!S.sample||!S.db)return;S.busy=true;const B=batches();const id=v+'-'+Date.now();const run={id,version:v,started:Date.now(),done:false,batches:[],items:[]};
+  S.runs[id]=run;$('#rprog').hidden=false;$('#rprog').max=B.length;$('#rprog').value=0;let k=0;
+  try{await S.db.doc('runs/'+id).set({id,version:v,started:run.started,done:false,fromDb:true,nBatches:B.length})}catch(e){$('#rnote').textContent='저장 권한이 없어 실행할 수 없습니다.';S.busy=false;return}
+  const work=async(b,i)=>{const t0=Date.now();let rec={i,co:b.co,cids:b.cids,ok:false,ms:0,n:0};
+    for(let a=0;a<2;a++){try{const r=await S.sample(S.d.prompts[v]+HARNESS+`출처: ${S.d.companies.find(c=>c.id===b.co).name} ${S.d.companies.find(c=>c.id===b.co).product} 주계약 약관\n\n`+b.text,{modelTier:'default'});const its=parseJSON(r.text).map(x=>resolve({...x,batch:i},b.cids));
+      rec={...rec,ok:true,ms:Date.now()-t0,n:its.length,truncated:!!r.truncated,model:r.modelApplied||null};run.items.push(...its);
+      await S.db.doc(`runs/${id}/batches/b${String(i).padStart(2,'0')}`).set({...rec,items:its,raw:String(r.text).slice(0,60000)});break}
+      catch(e){rec.err=e.code||String(e.message||e);if(e.code==='rate_limited'){await sleep(20000);continue}break}}
+    run.batches.push(rec);k++;$('#rprog').value=k;$('#rnote').textContent=`${v}: ${k}/${B.length} 묶음 완료`};
+  let next=0;await Promise.all([0,1,2].map(async()=>{while(next<B.length){const i=next++;await work(B[i],i)}}));
+  run.done=true;run.finished=Date.now();run.items=checkItems(run.items);run.metrics=metrics(run);
+  try{await S.db.doc('runs/'+id).set({id,version:v,started:run.started,finished:run.finished,done:true,fromDb:true,nBatches:B.length,batches:run.batches,metrics:run.metrics})}catch(e){}
+  $('#rnote').textContent=`${v} 완료: ${run.metrics.n}개 표시, 정답 ${run.metrics.gold}/${run.metrics.goldN}`;S.busy=false;$('#cver').innerHTML=verOpts();renderCheck()}
+
+function renderCheck(){if(!S.d)return;const runs=Object.values(S.runs).filter(r=>r.done&&r.items).sort((a,b)=>a.started-b.started);
+  if(!runs.length){$('#cmetrics').innerHTML='<p class="empty">아직 실행 결과가 없습니다.</p>';$('#cgold').innerHTML='';return}
+  runs.forEach(r=>{r.items=checkItems(r.items);r.metrics=metrics(r)});const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  $('#cmetrics').innerHTML=`<table class="stack"><thead><tr><th>실행</th><th class="n">표시 문장</th><th class="n">인용 원문 일치</th><th class="n">조항 위치 정확</th><th class="n">정답 적중</th><th class="n">위험 높음 비율</th><th class="n">같은 인용 중복</th><th class="n">'애매해서 높임' 설명</th><th class="n">'발췌문에 없음' 설명</th><th class="n">실패 호출</th></tr></thead><tbody>`+
+    runs.map(r=>{const m=r.metrics;return `<tr><td>${esc(r.version)} · ${new Date(r.started).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td class="n">${m.n}</td><td class="n">${m.verb}/${m.n} (${pct(m.verb,m.n)})</td><td class="n">${m.loc}/${m.n}</td><td class="n">${m.gold}/${m.goldN}</td><td class="n">${pct(m.high,m.n)}</td><td class="n">${m.dup}</td><td class="n">${m.amb}</td><td class="n">${m.noctx}</td><td class="n">${m.fails}/${m.calls}</td></tr>`}).join('')+'</tbody></table>';
+  const gh=runs.map(r=>goldHits(r.items));
+  $('#cgold').innerHTML=`<table class="stack"><thead><tr><th>정답 항목 (상품요약서)</th>${runs.map(r=>`<th>${esc(r.version)}</th>`).join('')}</tr></thead><tbody>`+S.d.gold.map((g,i)=>`<tr><td>${esc(g.id)} ${esc(g.item)}</td>${gh.map(h=>`<td class="${h[i].hit?'hit':'miss'}">${h[i].hit?'적중 · '+esc(SEV[h[i].hit.severity]||''):'놓침'}</td>`).join('')}</tr>`).join('')+'</tbody></table>'}
+
+async function runV2x3(){for(let k=0;k<3;k++){$('#rnote').textContent=`v2 ${k+1}번째 실행 시작`;await fullRun('v2')}await exportAll()}
+// 사용량이 초기화되는 새벽에 v2 3회 실행을 자동으로 시작한다. 탭이 열려 있고 기기가 깨어 있어야 한다.
+let schedTimer=null,wake=null;
+async function schedule(){if(schedTimer){clearInterval(schedTimer);schedTimer=null;$('#sched').textContent='03:15 자동 실행 예약';$('#rnote').textContent='예약 취소';return}
+  const t=new Date();t.setHours(3,15,0,0);if(t<new Date())t.setDate(t.getDate()+1);
+  try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+  $('#sched').textContent='예약 취소';
+  schedTimer=setInterval(async()=>{const left=t-new Date();if(left>0){$('#rnote').textContent=`v2 3회 실행 예약됨: ${t.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} (남은 시간 ${Math.ceil(left/60000)}분). 탭을 닫지 마세요.`;return}
+    clearInterval(schedTimer);schedTimer=null;
+    for(let k=0;k<9;k++){try{await S.sample('확인용 호출입니다. ok 한 단어만 답하세요.',{modelTier:'quick'});break}catch(e){$('#rnote').textContent=`Claude 호출 대기 중(${e.code||'오류'}), 10분 뒤 다시 시도 ${k+1}/9`;await sleep(600000)}}
+    await runV2x3()},30000);
+  $('#rnote').textContent='예약됨. 03:15에 시작합니다. 탭을 닫지 마세요.'}
+// 저장된 실행 결과를 results.json으로 내려받는다. GitHub 등 Claude 기능이 없는 곳에서도 비교 화면이 동작하게 하기 위함.
+async function downloadResults(){let dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(!dl){$('#rnote').textContent='이 화면에서는 내려받기를 쓸 수 없습니다.';return}
+  const keep=['location','loc_raw','quote','risk_type','severity','exception','plain','question','batch'];
+  const runs=Object.values(S.runs).filter(r=>r.done&&r.items).map(r=>({id:r.id,version:r.version,started:r.started,finished:r.finished,done:true,
+    batches:(r.batches||[]).map(({i,co,cids,ok,ms,n})=>({i,co,cids,ok,ms,n})),items:r.items.map(x=>Object.fromEntries(keep.map(k=>[k,x[k]??null])))}));
+  try{await dl.save({filename:'results.json',data:JSON.stringify({made:new Date().toISOString(),note:'암보험 약관 형광펜 실행 결과 (v1·v2). app/ 폴더에 두면 비교·검증 화면이 이 파일로 동작합니다.',runs})});$('#rnote').textContent=`results.json 저장 (${runs.length}회 실행)`}
+  catch(e){$('#rnote').textContent='내려받기가 취소되었거나 실패했습니다: '+(e.code||e.message||'')}}
+async function exportAll(){if(!S.db||S.busy)return;S.busy=true;$('#rnote').textContent='요약 계산 중…';
+  const runs=Object.values(S.runs).filter(r=>r.done&&r.items);runs.forEach(r=>{r.items=checkItems(r.items);r.metrics=metrics(r)});
+  const key=it=>it.location+'|'+it.risk_type;const jac=(a,b)=>{const A=new Set(a),B=new Set(b);let i=0;for(const x of A)if(B.has(x))i++;return +(i/((A.size+B.size-i)||1)).toFixed(3)};
+  const sum={made:Date.now(),nRuns:runs.length,versions:{}};if(!runs.length){$('#rnote').textContent='불러온 실행 결과가 없습니다. 잠시 후 다시 눌러 주세요.';S.busy=false;return}
+  for(const v of [...new Set(runs.map(r=>r.version))]){const rs=runs.filter(r=>r.version===v);const pairs=[];
+    for(let a=0;a<rs.length;a++)for(let b=a+1;b<rs.length;b++){const A=rs[a].items.filter(x=>x.verbatim),B=rs[b].items.filter(x=>x.verbatim);
+      let same=0,match=0;for(const x of A){const y=B.find(z=>z.location===x.location&&(norm(z.quote).includes(norm(x.quote))||norm(x.quote).includes(norm(z.quote))));if(y){match++;if(y.severity===x.severity)same++}}
+      pairs.push({a:rs[a].id,b:rs[b].id,jacTypeLoc:jac(A.map(key),B.map(key)),jacArticle:jac(A.map(x=>x.location),B.map(x=>x.location)),quoteMatched:match,sevSameOfMatched:same,nA:A.length})}
+    const perArt={};rs.forEach(r=>r.items.filter(x=>x.verbatim).forEach(x=>{const o=perArt[x.location]||(perArt[x.location]={n:0,high:0,med:0,low:0,types:{}});o.n++;o[x.severity==='medium'?'med':x.severity]=(o[x.severity==='medium'?'med':x.severity]||0)+1;o.types[x.risk_type]=(o.types[x.risk_type]||0)+1}));
+    const gold=S.d.gold.map(g=>({id:g.id,runs:rs.map(r=>{const h=goldHits(r.items).find(x=>x.id===g.id).hit;return h?[h.severity,h.risk_type]:null})}));
+    const bad=rs.flatMap(r=>r.items.filter(x=>!x.verbatim).map(x=>({run:r.id,loc:x.location,raw:x.loc_raw,q:String(x.quote).slice(0,120)})));
+    const dup=rs.map(r=>{const seen=new Set();let d=0;for(const x of r.items){const k=norm(x.quote);if(seen.has(k))d++;seen.add(k)}return d});
+    const excN=rs.map(r=>r.items.filter(x=>x.exception&&x.exception!=='null').length);
+    sum.versions[v]={runs:rs.map(r=>({id:r.id,...r.metrics,ms:(r.batches||[]).reduce((a,b)=>a+(b.ms||0),0)})),pairs,perArt,gold,bad,dup,excN,runsN:rs.length}}
+  try{await S.db.doc('analysis/summary').set(sum);
+    for(const r of runs){await S.db.doc('exports/'+r.id).set({id:r.id,version:r.version,items:r.items.map(x=>[x.location,x.risk_type,x.severity,x.verbatim?1:0,String(x.quote).slice(0,70),String(x.plain||'').slice(0,90),x.exception&&x.exception!=='null'?1:0])})}
+    $('#rnote').textContent='요약 저장 완료'}catch(e){$('#rnote').textContent='저장 실패: '+(e.code||e.message)}
+  S.busy=false}
+
+load();
+}
+</script>
+</body>
+</html>

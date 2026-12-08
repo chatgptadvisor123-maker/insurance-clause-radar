@@ -1,0 +1,243 @@
+{
+ "note": "v1(=insurance-clause-risk SKILL 원문) 5회 실행 요약. 앱 db의 analysis/summary 문서에서 옮겨 적음 (2026-12-07 23:54 KST 저장).",
+ "runs": [
+  {
+   "id": "v1-1796650144950",
+   "n": 214,
+   "verb": 211,
+   "loc": 209,
+   "gold": 18,
+   "high": 91,
+   "med": 104,
+   "low": 19,
+   "procHigh": 4,
+   "arts": 80,
+   "calls": 21,
+   "fails": 0,
+   "ms": 2048313
+  },
+  {
+   "id": "v1-1796650884434",
+   "n": 214,
+   "verb": 212,
+   "loc": 210,
+   "gold": 18,
+   "high": 96,
+   "med": 101,
+   "low": 17,
+   "procHigh": 3,
+   "arts": 81,
+   "calls": 21,
+   "fails": 0,
+   "ms": 1987324
+  },
+  {
+   "id": "v1-1796651733217",
+   "n": 215,
+   "verb": 213,
+   "loc": 212,
+   "gold": 18,
+   "high": 88,
+   "med": 108,
+   "low": 19,
+   "procHigh": 5,
+   "arts": 80,
+   "calls": 21,
+   "fails": 0,
+   "ms": 2040626
+  },
+  {
+   "id": "v1-1796652821526",
+   "n": 214,
+   "verb": 211,
+   "loc": 209,
+   "gold": 18,
+   "high": 92,
+   "med": 102,
+   "low": 20,
+   "procHigh": 6,
+   "arts": 78,
+   "calls": 21,
+   "fails": 0,
+   "ms": 1960935
+  },
+  {
+   "id": "v1-1796653640903",
+   "n": 222,
+   "verb": 219,
+   "loc": 215,
+   "gold": 18,
+   "high": 93,
+   "med": 108,
+   "low": 21,
+   "procHigh": 3,
+   "arts": 79,
+   "calls": 21,
+   "fails": 0,
+   "ms": 1988082
+  }
+ ],
+ "pairs": [
+  {
+   "jacArticle": 0.88,
+   "jacTypeLoc": 0.641,
+   "quoteMatched": 182,
+   "sevSameOfMatched": 160
+  },
+  {
+   "jacArticle": 0.867,
+   "jacTypeLoc": 0.615,
+   "quoteMatched": 172,
+   "sevSameOfMatched": 154
+  },
+  {
+   "jacArticle": 0.912,
+   "jacTypeLoc": 0.712,
+   "quoteMatched": 173,
+   "sevSameOfMatched": 149
+  },
+  {
+   "jacArticle": 0.901,
+   "jacTypeLoc": 0.605,
+   "quoteMatched": 177,
+   "sevSameOfMatched": 153
+  },
+  {
+   "jacArticle": 0.938,
+   "jacTypeLoc": 0.654,
+   "quoteMatched": 174,
+   "sevSameOfMatched": 154
+  },
+  {
+   "jacArticle": 0.938,
+   "jacTypeLoc": 0.641,
+   "quoteMatched": 181,
+   "sevSameOfMatched": 148
+  },
+  {
+   "jacArticle": 0.95,
+   "jacTypeLoc": 0.581,
+   "quoteMatched": 180,
+   "sevSameOfMatched": 162
+  },
+  {
+   "jacArticle": 0.901,
+   "jacTypeLoc": 0.595,
+   "quoteMatched": 172,
+   "sevSameOfMatched": 155
+  },
+  {
+   "jacArticle": 0.914,
+   "jacTypeLoc": 0.66,
+   "quoteMatched": 181,
+   "sevSameOfMatched": 164
+  },
+  {
+   "jacArticle": 0.937,
+   "jacTypeLoc": 0.647,
+   "quoteMatched": 176,
+   "sevSameOfMatched": 152
+  }
+ ],
+ "dup": [
+  16,
+  17,
+  21,
+  16,
+  23
+ ],
+ "exceptions": [
+  71,
+  71,
+  76,
+  62,
+  62
+ ],
+ "gold_sev_type_by_run": {
+  "SS-G1": "high DEF|high DEF|high DEF|high DEF|high DEF",
+  "SS-G2": "medium WAIT|medium WAIT|medium WAIT|medium WAIT|medium WAIT",
+  "SS-G3": "high WAIT|high WAIT|high WAIT|high WAIT|high WAIT",
+  "SS-G4": "medium LIMIT|medium LIMIT|medium LIMIT|medium LIMIT|medium LIMIT",
+  "SS-G5": "high DUTY|high DUTY|high DUTY|high DUTY|high DUTY",
+  "SS-G6": "medium LIMIT|high WAIT|high EXCL|high WAIT|high DEF",
+  "SS-G7": "high DUTY|high DUTY|high DUTY|high DUTY|high DUTY",
+  "SS-G8": "high EXCL|high EXCL|high EXCL|high EXCL|high EXCL",
+  "SS-G9": "high EXCL|high EXCL|high EXCL|high EXCL|high DEF",
+  "KB-G1": "high DEF|high DEF|high DEF|high EXCL|high EXCL",
+  "KB-G2": "medium LIMIT|medium LIMIT|medium WAIT|medium LIMIT|medium WAIT",
+  "KB-G3": "high WAIT|high WAIT|high WAIT|high EXCL|high WAIT",
+  "KB-G4": "medium LIMIT|medium LIMIT|medium LIMIT|medium LIMIT|medium LIMIT",
+  "KB-G5": "high DUTY|medium DUTY|high DUTY|high DUTY|high DUTY",
+  "KB-G6": "high EXCL|high DEF|high DEF|high EXCL|high EXCL",
+  "KB-G7": "high DUTY|high DUTY|high DUTY|high DUTY|high DUTY",
+  "KB-G8": "high EXCL|high EXCL|high EXCL|high EXCL|high EXCL",
+  "KB-G9": "medium WAIT|medium LIMIT|medium DEF|medium WAIT|medium DEF"
+ },
+ "non_verbatim": [
+  [
+   "v1-1796650144950",
+   "SS-2의3",
+   "model wrote (stage1); source (Stage1)"
+  ],
+  [
+   "v1-1796650144950",
+   "SS-12",
+   "連 U+F99A in PDF"
+  ],
+  [
+   "v1-1796650144950",
+   "KB-15",
+   "連 U+F99A in PDF"
+  ],
+  [
+   "v1-1796650884434",
+   "SS-12",
+   "連"
+  ],
+  [
+   "v1-1796650884434",
+   "KB-15",
+   "連"
+  ],
+  [
+   "v1-1796651733217",
+   "SS-12",
+   "連"
+  ],
+  [
+   "v1-1796651733217",
+   "KB-15",
+   "連"
+  ],
+  [
+   "v1-1796652821526",
+   "SS-12",
+   "連"
+  ],
+  [
+   "v1-1796652821526",
+   "KB-7",
+   "stitched: '암보장개시일 (이하…' not contiguous in source"
+  ],
+  [
+   "v1-1796652821526",
+   "KB-15",
+   "連"
+  ],
+  [
+   "v1-1796653640903",
+   "SS-12",
+   "連"
+  ],
+  [
+   "v1-1796653640903",
+   "KB-7",
+   "stitched"
+  ],
+  [
+   "v1-1796653640903",
+   "KB-15",
+   "連"
+  ]
+ ]
+}

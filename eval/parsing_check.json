@@ -1,0 +1,25 @@
+{
+ "KB_v1_get_text": {
+  "units": 49,
+  "chars": 28487,
+  "spaces": 876,
+  "hangul_per_space": 26.97,
+  "hangul_runs_15plus": 547
+ },
+ "KB_v2_gap": {
+  "units": 49,
+  "chars": 34666,
+  "spaces": 7055,
+  "hangul_per_space": 3.35,
+  "hangul_runs_15plus": 5
+ },
+ "SS_get_text": {
+  "units": 56,
+  "chars": 40365,
+  "spaces": 8199,
+  "hangul_per_space": 3.3,
+  "hangul_runs_15plus": 1
+ },
+ "example_before": "회사는다음중어느한가지로보험금지급사유가발생하거나보험료납입면제사유가발생한때에는보험금을지급하지않거나보험료납입을면제하지않습니다.\n1.",
+ "example_after": "회사는 다음 중 어느 한 가지로 보험금 지급사유가 발생하거나 보험료납입면제 사유가 발생한 때에는 보험금을 지급하지 않거나 보험료 납입을 면제하지"
+}

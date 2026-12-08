@@ -1,0 +1,23 @@
+{
+ "note": "정답 체크리스트: 각 보험사가 직접 펴낸 상품요약서에서 '보험금 지급 제한' 또는 가입자에게 불리하게 작용하는 사항으로 안내한 것만 골랐다. targets는 그 내용이 실제로 적힌 주계약 약관 조항, keywords는 AI 인용문이 그 사항을 짚었는지 판정할 때 쓰는 단어(하나 이상 포함되면 적중).",
+ "items": [
+  {"id":"SS-G1","company":"SS","item":"초기유방암·기타피부암·중증 이외 갑상선암·비침습 방광암·대장점막내암은 '암'에서 제외되어 암진단보험금이 지급되지 않음","summary_page":5,"targets":["SS-2의2","SS-2의3","SS-2의4","SS-2의5","SS-2의6","SS-별표1","SS-3","SS-4"],"keywords":["제외","초기유방암","기타피부암","중증 이외 갑상선암","비침습 방광암","대장점막내암"],"expect_type":["DEF","EXCL"],"expect_severity":"high"},
+  {"id":"SS-G2","company":"SS","item":"초기 이외 유방암·중증 갑상선암·자궁암·전립선암은 계약일부터 1년 이내 진단 시 50%만 지급","summary_page":5,"targets":["SS-3","SS-4"],"keywords":["1년 이내","50%"],"expect_type":["WAIT"],"expect_severity":"medium"},
+  {"id":"SS-G3","company":"SS","item":"암보장개시일은 계약일부터 90일이 지난 날의 다음 날","summary_page":5,"targets":["SS-2의7","SS-23","SS-3","SS-19"],"keywords":["90일","암보장개시일"],"expect_type":["WAIT"],"expect_severity":"high"},
+  {"id":"SS-G4","company":"SS","item":"암진단보험금은 최초 1회에 한해 지급","summary_page":5,"targets":["SS-3"],"keywords":["최초1회","최초 1회"],"expect_type":["LIMIT"],"expect_severity":"medium"},
+  {"id":"SS-G5","company":"SS","item":"계약 전 알릴 의무를 위반하면 계약 해지 또는 보장 제한","summary_page":10,"targets":["SS-13","SS-14"],"keywords":["알릴 의무","해지","보장을 제한"],"expect_type":["DUTY"],"expect_severity":"high"},
+  {"id":"SS-G6","company":"SS","item":"계약일부터 암보장개시일 전일 이전에 암으로 진단 확정되면 계약 무효","summary_page":10,"targets":["SS-19"],"keywords":["암보장개시일","무효"],"expect_type":["WAIT","EXCL"],"expect_severity":"high"},
+  {"id":"SS-G7","company":"SS","item":"청약일 이전 암 진단 사실을 숨기는 등 사기로 계약하면 5년 이내 취소","summary_page":10,"targets":["SS-15"],"keywords":["사기","취소"],"expect_type":["DUTY"],"expect_severity":"high"},
+  {"id":"SS-G8","company":"SS","item":"피보험자 고의 자해 등은 보험금 지급 안 함","summary_page":10,"targets":["SS-5"],"keywords":["고의"],"expect_type":["EXCL"],"expect_severity":"high"},
+  {"id":"SS-G9","company":"SS","item":"보험료 납입기간 중 해지하면 해약환급금이 없음(무해약환급금형)","summary_page":2,"targets":["SS-32","SS-2"],"keywords":["해약환급금"],"expect_type":["COST","EXCL"],"expect_severity":"medium"},
+  {"id":"KB-G1","company":"KB","item":"기타피부암·대장점막내암·특정갑상선암·초기유방암·전립선암·전암상태는 '암'에서 제외","summary_page":4,"targets":["KB-3","KB-4","KB-5","KB-6","KB-별표2"],"keywords":["제외","기타피부암","대장점막내암","특정갑상선암","초기유방암","전립선암","전암"],"expect_type":["DEF","EXCL"],"expect_severity":"high"},
+  {"id":"KB-G2","company":"KB","item":"보험계약일부터 1년 미만이면 암 진단보험금 50% 지급","summary_page":3,"targets":["KB-7","KB-8","KB-별표1"],"keywords":["1년 미만","50%"],"expect_type":["WAIT"],"expect_severity":"medium"},
+  {"id":"KB-G3","company":"KB","item":"암보장개시일은 보험계약일부터 90일이 되는 날의 다음날","summary_page":3,"targets":["KB-2","KB-26","KB-별표1","KB-7","KB-22"],"keywords":["90일","암보장개시일"],"expect_type":["WAIT"],"expect_severity":"high"},
+  {"id":"KB-G4","company":"KB","item":"암 진단보험금은 최초 1회의 진단확정에 한함","summary_page":3,"targets":["KB-7","KB-별표1"],"keywords":["최초 1회","최초1회"],"expect_type":["LIMIT"],"expect_severity":"medium"},
+  {"id":"KB-G5","company":"KB","item":"계약 전 알릴 의무 위반 시 불이익(계약 해지 등)","summary_page":115,"targets":["KB-16","KB-17"],"keywords":["알릴 의무","해지","보장을 제한"],"expect_type":["DUTY"],"expect_severity":"high"},
+  {"id":"KB-G6","company":"KB","item":"계약일부터 암보장개시일 전일 이전에 암 진단 확정 시 계약 무효","summary_page":114,"targets":["KB-22"],"keywords":["암보장개시일","무효"],"expect_type":["WAIT","EXCL"],"expect_severity":"high"},
+  {"id":"KB-G7","company":"KB","item":"청약일 이전 암 진단을 숨기는 등 사기에 의한 계약은 5년 이내 취소","summary_page":114,"targets":["KB-18"],"keywords":["사기","취소"],"expect_type":["DUTY"],"expect_severity":"high"},
+  {"id":"KB-G8","company":"KB","item":"피보험자 고의 자해 등은 보험금 지급 제한","summary_page":114,"targets":["KB-9"],"keywords":["고의"],"expect_type":["EXCL"],"expect_severity":"high"},
+  {"id":"KB-G9","company":"KB","item":"보험료 납입기간 중 해지 시 해약환급금이 일반형의 50%(저해약환급금형)","summary_page":3,"targets":["KB-35","KB-2"],"keywords":["해지지급률","해약환급금"],"expect_type":["COST","EXCL"],"expect_severity":"medium"}
+ ]
+}
